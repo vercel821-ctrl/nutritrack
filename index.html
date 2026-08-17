@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>NutriTrack</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--text:#172033;--muted:#7d8799;--line:#e8ecf3;--primary:#16a67a;--primary2:#0f8c68;--danger:#ef5b68;--warn:#f2ae3d;--shadow:0 10px 35px rgba(24,35,56,.07);--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--text)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.sidebar{width:260px;background:#101827;color:#fff;padding:25px 18px;position:fixed;right:0;top:0;bottom:0;z-index:10}.logo{display:flex;align-items:center;gap:12px;padding:5px 8px 28px}.logoMark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#2bd49e,#08765b);display:grid;place-items:center;font-size:22px;font-weight:900}.logo h2{margin:0;font-size:20px}.logo span{color:#78e0be}.nav button{width:100%;background:transparent;color:#aeb8c9;text-align:right;padding:13px 14px;border-radius:13px;margin:3px 0;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1b293b;color:#fff}.nav button.active{box-shadow:inset -3px 0 var(--primary)}.sideBottom{position:absolute;bottom:20px;left:18px;right:18px;background:#182335;border-radius:18px;padding:15px;color:#b9c4d5;font-size:12px;cursor:pointer}.sideBottom:hover{background:#1d2b40}.coach{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;background:#dff7ef;color:#08765b;display:grid;place-items:center;font-weight:bold}.main{margin-right:260px;width:calc(100% - 260px);padding:28px 34px 45px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}.top h1{margin:0 0 5px;font-size:27px}.top p{margin:0;color:var(--muted)}.topActions{display:flex;gap:10px}.btn{padding:11px 17px;border-radius:13px;font-weight:700}.primary{background:var(--primary);color:white}.primary:hover{background:var(--primary2)}.ghost{background:#fff;color:var(--text);border:1px solid var(--line)}
+.page{display:none}.page.active{display:block}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.statHead{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.statIcon{width:38px;height:38px;border-radius:12px;background:#e9faf4;display:grid;place-items:center}.stat strong{display:block;font-size:30px;margin-top:13px}.stat small{color:var(--primary);font-weight:700}.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;margin-top:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}.cardTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.cardTitle h3{margin:0;font-size:17px}.muted{color:var(--muted)}
+.alert{display:flex;align-items:center;gap:12px;padding:13px;border-radius:15px;background:#fff8ea;margin-bottom:10px}.alert b{display:block}.dot{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none}.listItem{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line)}.listItem:last-child{border-bottom:0}.person{display:flex;align-items:center;gap:11px}.person .avatar{width:42px;height:42px}.person b{display:block}.person small{color:var(--muted)}.badge{padding:6px 9px;border-radius:10px;font-size:11px;font-weight:800}.green{background:#e8faf3;color:#08765b}.yellow{background:#fff4dd;color:#a36b00}.red{background:#ffe9ec;color:#b62f3e}.gray{background:#eef1f5;color:#697386}
+.searchRow{display:flex;gap:10px;margin-bottom:16px}.search{flex:1;background:white;border:1px solid var(--line);border-radius:14px;padding:12px 15px;outline:none}.filters{display:flex;gap:8px;overflow-x:auto}.filters button{background:#fff;border:1px solid var(--line);padding:10px 13px;border-radius:12px;white-space:nowrap}.filters button.active{background:#e9faf4;color:#08765b;border-color:#bdebdc}.traineeGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.traineeCard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow)}.traineeTop{display:flex;justify-content:space-between}.traineeCard h3{margin:13px 0 4px}.traineeMeta{color:var(--muted);font-size:12px}.miniStats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}.mini{background:#f7f9fc;padding:10px;border-radius:12px}.mini span{display:block;color:var(--muted);font-size:11px}.mini b{font-size:15px}
+.formGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fbfcfe;outline:none}.field textarea{min-height:95px;resize:vertical}.full{grid-column:1/-1}.formActions{display:flex;gap:10px;justify-content:flex-start;margin-top:18px}.profileHeader{display:flex;justify-content:space-between;align-items:center}.profileMain{display:flex;gap:14px;align-items:center}.profileAvatar{width:68px;height:68px;border-radius:20px;background:#dff7ef;color:#08765b;display:grid;place-items:center;font-size:24px;font-weight:900}.profileHeader h2{margin:0 0 5px}.profileStats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.profileStat{background:#f8fafc;padding:15px;border-radius:16px}.profileStat small{color:var(--muted);display:block}.profileStat b{font-size:20px;display:block;margin-top:5px}table{width:100%;border-collapse:collapse}th,td{text-align:right;padding:13px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-weight:600}.barChart{height:220px;display:flex;align-items:flex-end;gap:14px;padding:20px 10px 5px}.barWrap{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center}.bar{width:24px;background:linear-gradient(#32cda0,#11946e);border-radius:8px 8px 3px 3px;min-height:12px}.barLabel{font-size:10px;color:var(--muted);text-align:center;margin-top:6px}.empty{text-align:center;color:var(--muted);padding:35px}.toast{position:fixed;bottom:22px;left:22px;background:#101827;color:#fff;padding:13px 18px;border-radius:14px;display:none;z-index:50;box-shadow:var(--shadow)}
+body:not(.authed) .app{display:none}.authShell{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 10%,#e9faf4 0,#f5f7fb 35%,#eef3f8 100%)}.authCard{width:min(500px,100%);background:#fff;border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:0 24px 70px rgba(24,35,56,.12)}.authBrand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px}.authBrand .logoMark{width:50px;height:50px}.authBrand h1{margin:0;font-size:26px}.authBrand span{color:var(--primary)}.authTitle{margin:0 0 7px;text-align:center;font-size:24px}.authSub{margin:0 0 22px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}.authForm{display:grid;gap:13px}.authField label{display:block;font-size:12px;font-weight:800;margin-bottom:7px}.authField input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:#fbfcfe;outline:none}.authField input:focus{border-color:#9adfc8;box-shadow:0 0 0 4px #e9faf4}.authActions{display:flex;gap:10px;margin-top:5px}.authActions .btn{flex:1}.authLink{background:none;color:var(--primary2);font-weight:800;padding:8px;text-align:center}.authMsg{display:none;padding:11px 13px;border-radius:13px;font-size:12px;font-weight:700}.authMsg.show{display:block}.authMsg.error{background:#ffe9ec;color:#b62f3e}.authMsg.ok{background:#e8faf3;color:#08765b}.roleOptions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}.roleBtn{padding:20px 12px;border:1px solid var(--line);background:#fbfcfe;border-radius:18px;font-weight:900;font-size:16px;color:var(--text)}.roleBtn:hover{border-color:#9adfc8;background:#e9faf4}.secretNote{font-size:11px;color:var(--muted);line-height:1.7;text-align:center;margin:4px 0 0}.authBack{background:none;color:var(--muted);padding:7px;font-weight:700}.themeBtn{width:100%;margin-top:10px}.accountCard{display:grid;grid-template-columns:120px 1fr;gap:22px;align-items:start}.accountAvatar{width:100px;height:100px;border-radius:28px;background:#dff7ef;color:#08765b;display:grid;place-items:center;font-size:36px;font-weight:900}.coachPublic{background:#f8fafc;border:1px solid var(--line);border-radius:18px;padding:16px}.messageBox{background:#fff8ea;border:1px solid #f4dfa9;border-radius:16px;padding:14px;margin-bottom:10px}.planBox{background:#e9faf4;border:1px solid #c8efdf;border-radius:16px;padding:16px}.dangerText{color:#b62f3e}.profileGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.profileGrid .full{grid-column:1/-1}
+.profileSection{margin-top:18px}.profileSectionHeader{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.profileSectionHeader h3{margin:0;font-size:17px}.sectionGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.sectionItem{background:#f8fafc;border-radius:15px;padding:13px}.sectionItem span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.sectionItem b{font-size:13px;line-height:1.7;white-space:pre-wrap}.sectionItem.full{grid-column:1/-1}.progressSummary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.progressCard{background:#f8fafc;padding:15px;border-radius:15px}.progressCard small{display:block;color:var(--muted);font-size:11px}.progressCard b{display:block;margin-top:6px;font-size:18px}
+body.dark{--bg:#0b1220;--card:#111b2b;--text:#f1f5fb;--muted:#94a3b8;--line:#243247;--shadow:0 10px 35px rgba(0,0,0,.22)}body.dark .ghost,body.dark .search,body.dark .filters button,body.dark .field input,body.dark .field select,body.dark .field textarea,body.dark .traineeCard,body.dark .stat,body.dark .card,body.dark .coachPublic,body.dark .profileStat{background:#111b2b;color:var(--text);border-color:#243247}body.dark .mini,body.dark .sectionItem,body.dark .progressCard{background:#172235}body.dark .authShell{background:radial-gradient(circle at 20% 10%,#12352d 0,#0b1220 40%,#09101b 100%)}body.dark .authCard{background:#111b2b;border-color:#243247}body.dark .authField input{background:#0e1725;color:#fff;border-color:#243247}body.dark .roleBtn{background:#0e1725;color:#fff;border-color:#243247}body.dark .planBox{background:#17352d;border-color:#245d4f}.healthValue{background:#f8fafc;border-radius:15px;padding:13px}.healthValue span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.healthValue b{font-size:16px}.healthGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.healthStamp{margin-top:10px;color:var(--muted);font-size:12px}.aboutHero{display:flex;gap:14px;align-items:center;margin-bottom:18px}.aboutIcon{width:58px;height:58px;border-radius:18px;background:#e9faf4;color:#08765b;display:grid;place-items:center;font-size:28px;font-weight:900}.aboutText{font-size:16px;line-height:2}.aboutText p{margin:0 0 10px}.hidden{display:none!important}
+@media(max-width:1000px){.sidebar{width:82px}.logo h2,.logo small,.nav button span,.sideBottom>div:nth-child(2){display:none}.logo{justify-content:center}.nav button{justify-content:center}.main{margin-right:82px;width:calc(100% - 82px);padding:22px}.stats{grid-template-columns:repeat(2,1fr)}.traineeGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.sidebar{top:auto;right:0;left:0;width:100%;height:67px;padding:7px 8px;position:fixed;display:flex;flex-direction:row;align-items:center;gap:4px}.logo{display:none}.nav{display:flex;justify-content:space-around;align-items:center;flex:1;min-width:0;gap:4px;overflow-x:auto}.nav button{width:auto;flex:1 0 auto;padding:9px 12px;margin:0;white-space:nowrap}.nav button.active{box-shadow:inset 0 -3px var(--primary)}.nav button span{display:none}.sideBottom{position:static;left:auto;right:auto;bottom:auto;margin:0;padding:4px 5px;background:transparent;border-radius:12px;width:auto;flex:0 0 auto}.sideBottom:hover{background:transparent}.sideBottom .coach{justify-content:center}.sideBottom .coach>div:nth-child(2){display:none}.sideBottom .avatar{width:36px;height:36px}.main{margin-right:0;width:100%;padding:18px 14px 88px}.top{align-items:flex-start;gap:12px}.topActions .ghost{display:none}.top h1{font-size:22px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px}.stat strong{font-size:24px}.grid,.traineeGrid{grid-template-columns:1fr}.formGrid,.profileGrid,.accountCard,.sectionGrid,.progressSummary{grid-template-columns:1fr}.full,.sectionItem.full{grid-column:auto}.profileStats{grid-template-columns:repeat(2,1fr)}.searchRow{flex-wrap:wrap}.search{flex-basis:100%}.profileHeader{flex-direction:column;align-items:stretch;gap:12px}.profileHeader>.btn{width:100%}.topActions{width:100%}.topActions .btn{flex:1}.formActions{flex-wrap:wrap}.formActions .btn{width:100%}.accountAvatar{width:82px;height:82px}}
+@media(max-width:520px){.authCard{padding:22px}.roleOptions{grid-template-columns:1fr}.authTitle{font-size:21px}}
+html,body{max-width:100%;overflow-x:hidden}
+#about > .card{background:transparent;border:0;box-shadow:none;padding:0}
+#about .aboutHero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+body.dark #about .aboutHero{background:#111b2b;border-color:#243247}
+body.dark #languageSelect{background:#111b2b!important;color:var(--text);border-color:#243247}
+.english-mode{font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+
+.aboutCard{max-width:900px;margin:0 auto}.aboutHero{display:flex;align-items:center;gap:16px;padding-bottom:18px}.aboutIcon{width:58px;height:58px;border-radius:18px;background:#e9faf4;color:#08765b;display:grid;place-items:center;font-size:30px;font-weight:900;flex:none}.aboutHero h2{margin:0 0 6px;font-size:28px}.aboutText{font-size:16px;line-height:2;color:var(--text)}.aboutText p{margin:0 0 14px}.aboutDivider{height:1px;background:var(--line);margin:28px 0}.aboutOwner{text-align:center;padding:10px 0 4px}.aboutOwner h3{margin:14px 0 8px;font-size:24px}.goldenProgramming{font-weight:900;letter-spacing:3px;font-size:16px;color:#b8860b}.aboutOwner .badge{display:inline-flex}body.dark .aboutIcon{background:#17352d;color:#8de0c2}
+</style>
+</head>
+<body>
+
+<div id="authShell" class="authShell">
+<div class="authCard">
+<div class="authBrand"><div class="logoMark">N</div><h1>Nutri<span>Track</span></h1></div>
+
+<section id="authLogin">
+<h2 class="authTitle">تسجيل الدخول</h2><p class="authSub">ادخل إلى حسابك وتابع تقدمك بسهولة.</p>
+<form id="loginForm" class="authForm">
+<div class="authField"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" required autocomplete="email" placeholder="example@gmail.com"></div>
+<div class="authField"><label>كلمة المرور</label><input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••"></div>
+<div id="loginMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">تسجيل الدخول</button>
+<button class="authLink" type="button" onclick="showAuth('register')">إنشاء حساب جديد</button>
+<button class="authLink" type="button" onclick="showAuth('forgot')">هل نسيت كلمة المرور؟</button>
+</form>
+</section>
+
+<section id="authRegister" style="display:none">
+<h2 class="authTitle">إنشاء حساب</h2><p class="authSub">املأ بياناتك أولًا، وبعدها هنحدد نوع الحساب.</p>
+<form id="registerForm" class="authForm">
+<div class="authField"><label>الاسم بالكامل</label><input id="regName" required autocomplete="name" placeholder="اكتب اسمك بالكامل"></div>
+<div class="authField"><label>البريد الإلكتروني</label><input id="regEmail" type="email" required autocomplete="email" placeholder="example@gmail.com"></div>
+<div class="authField"><label>كلمة المرور</label><input id="regPassword" type="password" required minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل"></div>
+<div class="authField"><label>تأكيد كلمة المرور</label><input id="regPassword2" type="password" required minlength="8" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"></div>
+<div id="registerMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">متابعة</button>
+<button class="authBack" type="button" onclick="showAuth('login')">← العودة لتسجيل الدخول</button>
+</form>
+</section>
+
+<section id="authVerify" style="display:none">
+<h2 class="authTitle">تأكيد البريد الإلكتروني ✉️</h2><p class="authSub">تم إرسال رسالة بها كود إلى إيميلك الشخصي. يرجى كتابة الكود المرسل إليك للمتابعة.</p>
+<form id="verifyForm" class="authForm">
+<div class="authField"><label>رمز التأكيد</label><input id="verifyCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required placeholder="أدخل الكود المكون من 6 أرقام"></div>
+<div id="verifyMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">تأكيد البريد الإلكتروني ✓</button>
+<button class="authLink" type="button" id="resendVerifyBtn">إعادة إرسال الكود</button>
+<button class="authBack" type="button" onclick="showAuth('register')">← العودة</button>
+</form>
+</section>
+
+<section id="authSecret" style="display:none">
+<h2 class="authTitle">كود الصلاحية 🔐</h2><p class="authSub">تم طلب كود صلاحية جديد وإرساله إلى الإيميلات المسموح بها. الكود صالح لمدة <b>10 دقائق</b> ويُستخدم <b>مرة واحدة فقط</b>.</p>
+<form id="secretForm" class="authForm">
+<div class="authField"><label>الكود السري</label><input id="roleCode" type="password" autocomplete="off" placeholder="اكتب الكود السري"></div>
+<div id="secretMsg" class="authMsg"></div>
+<div class="authActions"><button class="btn primary" type="submit">تأكيد</button><button class="btn ghost" type="button" onclick="beginProfileSetup('trainee')">إلغاء</button></div>
+<p class="secretNote">لو اخترت إلغاء، سيتم إنشاء الحساب كـ <b>متدرب</b> فقط.</p>
+</form>
+</section>
+
+<section id="authRoles" style="display:none">
+<h2 class="authTitle">اختار نوع حسابك</h2><p class="authSub">تم التحقق من كود الصلاحية. اختار النوع المناسب للحساب.</p>
+<div class="roleOptions">
+<button class="roleBtn" type="button" onclick="beginProfileSetup('coach')">👨‍🏫<br>مدرب</button>
+<button class="roleBtn" type="button" onclick="beginProfileSetup('trainee')">🧑‍💪<br>متدرب</button>
+</div>
+</section>
+
+<section id="authTraineeSetup" style="display:none">
+<h2 class="authTitle">بيانات المتدرب</h2><p class="authSub">اكتب بياناتك واختر المدرب الذي تريد المتابعة معه.</p>
+<form id="traineeSetupForm" class="authForm">
+<div class="formGrid">
+<div class="field"><label>الاسم بالكامل *</label><input id="setupTName" required></div>
+<div class="field"><label>رقم التواصل *</label><input id="setupTPhone" required></div>
+<div class="field"><label>السن *</label><input id="setupTAge" type="number" min="10" max="100" required></div>
+<div class="field"><label>الوزن الحالي (kg) *</label><input id="setupTWeight" type="number" step=".1" min="1" required></div>
+<div class="field"><label>الطول (cm)</label><input id="setupTHeight" type="number" step=".1"></div>
+<div class="field"><label>الهدف *</label><select id="setupTGoal" required><option>خسارة الدهون</option><option>زيادة الوزن</option><option>الحفاظ على الوزن</option><option>تحسين التغذية</option><option>أداء رياضي</option></select></div>
+<div class="field full"><label>ملاحظات صحية مهمة</label><textarea id="setupTHealth" placeholder="أي مرض مزمن، حساسية، دواء، أو ملاحظة مهمة"></textarea></div>
+<div class="field"><label>التاريخ المرضي</label><textarea id="setupTHistory"></textarea></div>
+<div class="field"><label>ضغط الدم</label><input id="setupTBp"></div>
+<div class="field"><label>النبض</label><input id="setupTHr" type="number"></div>
+<div class="field"><label>سكر الدم</label><input id="setupTGlucose"></div>
+<div class="field"><label>أمراض القلب</label><input id="setupTHeart"></div>
+<div class="field"><label>الكوليسترول</label><input id="setupTCholesterol"></div>
+<div class="field"><label>الكلى</label><input id="setupTKidney"></div>
+<div class="field"><label>الكبد</label><input id="setupTLiver"></div>
+<div class="field"><label>الغدة الدرقية</label><input id="setupTThyroid"></div>
+<div class="field"><label>الجهاز الهضمي</label><input id="setupTGi"></div>
+<div class="field"><label>الحساسية الغذائية</label><textarea id="setupTFoodAllergy"></textarea></div>
+<div class="field"><label>الأدوية الحالية</label><textarea id="setupTMedications"></textarea></div>
+<div class="field"><label>عمليات / أمراض سابقة</label><textarea id="setupTPast"></textarea></div>
+<div class="field"><label>النظام الغذائي الحالي</label><input id="setupTDiet"></div>
+<div class="field"><label>عدد الوجبات</label><input id="setupTMeals" type="number"></div>
+<div class="field"><label>الأطعمة الممنوعة / غير المرغوبة</label><textarea id="setupTForbidden"></textarea></div>
+<div class="field"><label>تفضيلات الطعام</label><textarea id="setupTFoodPrefs"></textarea></div>
+<div class="field"><label>الحالة الرياضية</label><select id="setupTFitness"><option>ضعيفة</option><option>متوسطة</option><option>جيدة</option><option>ممتازة</option></select></div>
+<div class="field"><label>ملاحظات رياضية</label><textarea id="setupTFitnessNotes"></textarea></div>
+<div class="field full"><label>اختر المدرب *</label><select id="setupTCoach" required></select></div>
+</div>
+<div id="traineeSetupMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">إرسال البيانات للمدرب ✓</button>
+<button class="authBack" type="button" onclick="showAuth('login')">← إلغاء</button>
+</form>
+</section>
+
+<section id="authCoachSetup" style="display:none">
+<h2 class="authTitle">ملف المدرب</h2><p class="authSub">البيانات هنا هي التي ستظهر للمتدربين الذين يختارونك.</p>
+<form id="coachSetupForm" class="authForm">
+<div class="formGrid">
+<div class="field"><label>اسم المدرب *</label><input id="setupCName" required></div>
+<div class="field"><label>السن *</label><input id="setupCAge" type="number" min="18" max="100" required></div>
+<div class="field"><label>رقم التواصل *</label><input id="setupCPhone" required></div>
+<div class="field"><label>اسم المدرب في القائمة *</label><select id="setupCKey" required></select></div>
+<div class="field full"><label>الخبرة</label><textarea id="setupCExperience" placeholder="مثال: 7 سنوات في مجال التغذية واللياقة"></textarea></div>
+<div class="field full"><label>الشهادات</label><textarea id="setupCCertificates" placeholder="اكتب الشهادات أو الدورات"></textarea></div>
+<div class="field full"><label>نبذة عنك</label><textarea id="setupCBio" placeholder="اكتب نبذة قصيرة تظهر للمتدربين"></textarea></div>
+</div>
+<div id="coachSetupMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">حفظ ملف المدرب ✓</button>
+</form>
+</section>
+
+<section id="authForgot" style="display:none">
+<h2 class="authTitle">استعادة كلمة المرور</h2><p class="authSub">اكتب الإيميل المسجل وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.</p>
+<form id="forgotForm" class="authForm">
+<div class="authField"><label>البريد الإلكتروني</label><input id="forgotEmail" type="email" required placeholder="example@gmail.com"></div>
+<div id="forgotMsg" class="authMsg"></div>
+<button class="btn primary" type="submit">إرسال رابط إعادة التعيين</button>
+<button class="authBack" type="button" onclick="showAuth('login')">← العودة</button>
+</form>
+</section>
+</div>
+</div>
+
+<div class="app">
+<aside class="sidebar">
+<div class="logo"><div class="logoMark">N</div><div><h2>Nutri<span>Track</span></h2><small style="color:#7f8da2">Coach Management</small></div></div>
+<nav class="nav">
+<button type="button" class="active" data-page="dashboard"><b>⌂</b><span>الرئيسية</span></button>
+<button type="button" data-page="trainees" data-coach-only><b>♙</b><span>المتدربين</span></button>
+<button type="button" data-page="checkin"><b>＋</b><span>متابعة جديدة</span></button>
+<button type="button" data-page="reports" data-coach-only><b>◒</b><span>التقارير</span></button>
+<button type="button" data-page="healthCheck" data-trainee-only><b>❤</b><span>Health Check</span></button>
+<button type="button" data-page="about"><b>ⓘ</b><span>About Us</span></button>
+<button type="button" onclick="logoutNutri()"><b>↩</b><span>تسجيل الخروج</span></button>
+</nav>
+<div class="sideBottom" onclick="showPage('account')"><div class="coach"><div class="avatar" id="sideAvatar">م</div><div id="sideAccountText"><b style="color:white">الحساب</b><br>ملفك الشخصي</div></div></div>
+</aside>
+
+<main class="main">
+<header class="top">
+<div><h1 id="pageTitle">صباح الخير 👋</h1><p id="pageSubtitle">دي نظرة سريعة على حالة المتدربين النهارده.</p></div>
+<div class="topActions"><button class="btn ghost" data-coach-only onclick="showPage('trainees')">👥 المتدربين</button><button class="btn primary" onclick="showPage('checkin')">＋ متابعة جديدة</button></div>
+</header>
+
+<section id="dashboard" class="page active" data-coach-only>
+<div class="stats">
+<div class="stat"><div class="statHead">إجمالي المتدربين <div class="statIcon">👥</div></div><strong id="statTotal">0</strong><small>متدرب تابع لك</small></div>
+<div class="stat"><div class="statHead">متابعات الأسبوع <div class="statIcon">✓</div></div><strong id="statDone">0</strong><small>متابعة مسجلة</small></div>
+<div class="stat"><div class="statHead">محتاج متابعة <div class="statIcon">⏱</div></div><strong id="statPending">0</strong><small style="color:#d28b18">طلبات جديدة</small></div>
+<div class="stat"><div class="statHead">رسائل جديدة <div class="statIcon">✉</div></div><strong id="statMessages">0</strong><small style="color:#ef5b68">من متدربيك</small></div>
+</div>
+<div class="grid">
+<div class="card"><div class="cardTitle"><h3>⚠️ طلبات المتدربين</h3><button class="btn ghost" onclick="showPage('trainees')">عرض الكل</button></div><div id="needsFollow"></div></div>
+<div class="card"><div class="cardTitle"><h3>✉ رسائل المتدربين</h3><span class="muted">آخر الرسائل</span></div><div id="recentMessages"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>📈 أوزان متدربيك</h3><span class="muted">آخر وزن مسجل</span></div><div id="dashboardChart" class="barChart"></div></div>
+</section>
+
+<section id="traineeHome" class="page" data-trainee-only>
+<div class="grid">
+<div class="card"><div class="cardTitle"><h3>👨‍🏫 تابع مدربك</h3><span class="badge green">مدربك</span></div><div id="myCoachCard"></div></div>
+<div class="card"><div class="cardTitle"><h3>📌 معلومات حسابك</h3><button class="btn ghost" onclick="showPage('account')">فتح الملف</button></div><div id="traineeQuickInfo"></div></div>
+</div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>📋 آخر متابعة من مدربك</h3><span class="muted">أحدث خطة</span></div><div id="traineeLatestPlan"></div></div>
+</section>
+
+<section id="trainees" class="page" data-coach-only>
+<div class="searchRow">
+<input id="searchInput" class="search" placeholder="🔍 ابحث باسم المتدرب أو رقم الهاتف..." oninput="renderTrainees()">
+<div class="filters">
+<button class="active" onclick="filterTrainees('all',this)">الكل</button>
+<button onclick="filterTrainees('active',this)">النشطين</button>
+<button onclick="filterTrainees('pending',this)">محتاج متابعة</button>
+<button onclick="filterTrainees('inactive',this)">متوقف</button>
+<button onclick="filterTrainees('disconnected',this)">المنقطعين</button>
+</div>
+</div>
+<div id="traineeGrid" class="traineeGrid"></div>
+</section>
+
+<section id="profile" class="page" data-coach-only>
+<div class="card">
+<div class="profileHeader"><div class="profileMain"><div class="profileAvatar" id="profileAvatar">م</div><div><h2 id="profileName">اسم المتدرب</h2><span class="muted" id="profileMeta">ملف المتدرب</span></div></div><button class="btn primary" onclick="showPage('checkin')">＋ إضافة متابعة</button></div>
+<div class="profileStats"><div class="profileStat"><small>الوزن الحالي</small><b id="pWeight">-</b></div><div class="profileStat"><small>التغير</small><b id="pChange">-</b></div><div class="profileStat"><small>الطول</small><b id="pHeight">-</b></div><div class="profileStat"><small>الحالة</small><b class="green" id="pStatus">-</b></div></div>
+</div>
+<div class="grid">
+<div class="card"><div class="cardTitle"><h3>🏥 الحالة الصحية</h3><span id="healthBadge" class="badge green">-</span></div><p class="muted" id="healthText">-</p></div>
+<div class="card"><div class="cardTitle"><h3>📋 معلومات الاتصال</h3></div><div class="listItem"><span>الهاتف</span><b id="pPhone">-</b></div><div class="listItem"><span>الهدف</span><b id="pGoal">-</b></div><div id="pContactActions" style="display:none;margin-top:12px"><a id="pCallLink" class="btn primary" href="#">📞 اتصال بالمتدرب</a><button id="pCopyPhone" class="btn ghost" type="button">📋 نسخ الرقم</button></div></div>
+</div>
+
+<div class="card profileSection"><div class="profileSectionHeader"><h3>🩺 البيانات الصحية</h3><span class="muted">للتسجيل والمتابعة</span></div>
+<div class="sectionGrid">
+<div class="sectionItem"><span>التاريخ المرضي</span><b id="pMedicalHistory">-</b></div><div class="sectionItem"><span>ضغط الدم</span><b id="pHealthBp">-</b></div><div class="sectionItem"><span>النبض</span><b id="pHealthHr">-</b></div><div class="sectionItem"><span>سكر الدم</span><b id="pHealthGlucose">-</b></div><div class="sectionItem"><span>أمراض القلب</span><b id="pHealthHeart">-</b></div><div class="sectionItem"><span>الكوليسترول</span><b id="pHealthCholesterol">-</b></div><div class="sectionItem"><span>الكلى</span><b id="pHealthKidney">-</b></div><div class="sectionItem"><span>الكبد</span><b id="pHealthLiver">-</b></div><div class="sectionItem"><span>الغدة الدرقية</span><b id="pHealthThyroid">-</b></div><div class="sectionItem"><span>الجهاز الهضمي</span><b id="pHealthGi">-</b></div><div class="sectionItem"><span>الحساسية الغذائية</span><b id="pFoodAllergy">-</b></div><div class="sectionItem"><span>الأدوية الحالية</span><b id="pMedications">-</b></div><div class="sectionItem full"><span>عمليات / أمراض سابقة وملاحظات صحية</span><b id="pPastHealth">-</b></div>
+</div></div>
+
+<div class="card profileSection"><div class="profileSectionHeader"><h3>🍽️ البيانات الغذائية والرياضية</h3></div>
+<div class="sectionGrid"><div class="sectionItem"><span>النظام الغذائي الحالي</span><b id="pDiet">-</b></div><div class="sectionItem"><span>عدد الوجبات</span><b id="pMeals">-</b></div><div class="sectionItem"><span>الأطعمة الممنوعة</span><b id="pForbiddenFoods">-</b></div><div class="sectionItem"><span>تفضيلات الطعام</span><b id="pFoodPrefs">-</b></div><div class="sectionItem"><span>الحالة الرياضية</span><b id="pFitness">-</b></div><div class="sectionItem"><span>ملاحظات رياضية</span><b id="pFitnessNotes">-</b></div></div></div>
+
+<div class="card profileSection"><div class="profileSectionHeader"><h3>📈 Progress</h3><span class="muted">مقارنة أسبوعية</span></div>
+<div class="progressSummary"><div class="progressCard"><small>فرق الوزن عن الأسبوع السابق</small><b id="pWeekDiff">-</b></div><div class="progressCard"><small>فرق الوزن عن البداية</small><b id="pStartDiff">-</b></div><div class="progressCard"><small>ملخص الالتزام</small><b id="pAdherence">-</b></div></div>
+<div style="margin-top:14px"><div class="cardTitle"><h3>حالة التقدم</h3><span id="pProgressStatus" class="badge green">-</span></div><div id="profileProgressChart" class="barChart"></div></div>
+</div>
+
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>📅 سجل المتابعة</h3></div><div style="overflow:auto"><table><thead><tr><th>الأسبوع</th><th>التاريخ</th><th>الوزن</th><th>التغذية</th><th>التمرين</th><th>الالتزام</th><th>ملاحظات المتدرب</th><th>ملاحظات المدرب</th><th>الأسبوع القادم</th></tr></thead><tbody id="profileTable"></tbody></table></div></div>
+</section>
+
+<section id="checkin" class="page">
+<div id="coachCheckinPanel" data-coach-only>
+<div class="card"><div class="cardTitle"><h3>➕ متابعة أسبوعية جديدة</h3><span class="muted">ترسلها لمتدربك فقط</span></div>
+<form id="coachPlanForm" class="formGrid">
+<div class="field"><label>المتدرب *</label><select id="planTrainee" required></select></div><div class="field"><label>الأسبوع *</label><input id="planWeek" type="number" min="1" value="1" required></div>
+<div class="field full"><label>هتاكل إيه؟</label><textarea id="planFood" placeholder="اكتب الوجبات أو الخطة الغذائية"></textarea></div>
+<div class="field full"><label>هتمنع إيه؟</label><textarea id="planAvoid" placeholder="أطعمة أو عادات مطلوب تجنبها"></textarea></div>
+<div class="field full"><label>الرياضة / التمرين</label><textarea id="planExercise" placeholder="تمارين منزلية أو نشاط مناسب"></textarea></div>
+<div class="field"><label>تقييم الحالة الرياضية</label><select id="planFitness"><option>ضعيفة</option><option>متوسطة</option><option>جيدة</option><option>ممتازة</option></select></div>
+<div class="field"><label>نسبة الالتزام بالخطة %</label><input id="planAdherence" type="number" min="0" max="100" value="80"></div>
+<div class="field full"><label>ملاحظات إضافية</label><textarea id="planNotes" placeholder="أي تعليمات إضافية للمتدرب"></textarea></div>
+<div class="field full"><label>تعديلات الأسبوع القادم</label><textarea id="planNextChanges"></textarea></div>
+<div id="planMsg" class="authMsg full"></div><div class="formActions full"><button class="btn primary">إرسال المتابعة ✓</button></div>
+</form></div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>✉ رسائل المتدرب المختار</h3></div><div id="coachMessagesList"></div></div>
+</div>
+
+<div id="traineeCheckinPanel" data-trainee-only>
+<div class="card"><div class="cardTitle"><h3>📋 متابعتك</h3><span class="muted">آخر ما أرسله مدربك</span></div><div id="traineePlans"></div></div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>✉ إرسال رسالة للمدرب</h3><span class="muted">ملاحظتك تصل لمدربك فقط</span></div>
+<form id="traineeMessageForm" class="formGrid"><div class="field full"><label>ما الذي حدث معك؟</label><textarea id="traineeMessageText" required placeholder="مثال: ركبتي بتوجعني ومش قادر أعمل التمرين..."></textarea></div><div id="traineeMessageMsg" class="authMsg full"></div><div class="formActions full"><button class="btn primary">إرسال للمدرب ✓</button></div></form>
+</div></div>
+</section>
+
+<section id="healthCheck" class="page" data-trainee-only>
+<div class="card"><div class="cardTitle"><h3>❤ Health Check</h3><span class="muted">Update your basic health measurements every 2 days.</span></div>
+<div id="healthCheckStatus" class="messageBox" style="margin-bottom:14px"></div>
+<form id="healthCheckForm" class="formGrid">
+<div class="field"><label>Blood Pressure (mmHg) *</label><input id="healthBpInput" placeholder="Example: 120/80" required></div>
+<div class="field"><label>Heart Rate / Pulse (bpm) *</label><input id="healthHrInput" type="number" min="20" max="250" placeholder="Example: 75" required></div>
+<div class="field"><label>Blood Glucose *</label><input id="healthGlucoseInput" placeholder="Example: 95 mg/dL" required></div>
+<div class="field"><label>Measurement Date</label><input id="healthDateInput" type="date" required></div>
+<div class="field full"><label>Additional notes</label><textarea id="healthNotesInput" placeholder="Any symptom or important note you want your coach to know."></textarea></div>
+<div id="healthCheckMsg" class="authMsg full"></div><div class="formActions full"><button id="healthCheckSubmit" class="btn primary" type="submit">Send to Coach ✓</button></div>
+</form></div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>📌 Latest Measurements</h3><span class="muted">Visible to your coach</span></div><div id="myLatestHealth" class="empty">No measurements submitted yet.</div></div>
+</section>
+
+<section id="reports" class="page" data-coach-only>
+<div class="card"><div class="cardTitle"><h3>📊 التقارير والإحصائيات</h3><span class="muted">بيانات متدربيك فقط</span></div><div class="stats" style="margin:0"><div class="stat"><span class="muted">عدد المتدربين</span><strong id="reportTotal">0</strong></div><div class="stat"><span class="muted">النشطين</span><strong id="reportActive">0</strong></div><div class="stat"><span class="muted">متوسط الوزن</span><strong id="reportAvg">0 kg</strong></div><div class="stat"><span class="muted">طلبات جديدة</span><strong id="reportPending">0</strong></div></div></div>
+<div class="card" style="margin-top:18px"><div class="cardTitle"><h3>📈 أوزان المتدربين</h3></div><div id="reportChart" class="barChart"></div></div>
+</section>
+
+<section id="about" class="page">
+<div class="card">
+<div class="aboutHero"><div class="aboutIcon">ⓘ</div><div><h2 data-ar="معلومات عنا" data-en="About Us">About Us</h2><p class="muted" data-ar="تعرف أكثر على الفريق وراء NutriTrack." data-en="Learn more about the team behind NutriTrack.">Learn more about the team behind NutriTrack.</p></div></div>
+<div class="aboutText"><p data-ar="نحن فريق قمنا بتصميم هذا الموقع لمساعدتكم في الحفاظ على صحتكم وعلى لياقتكم البدنية." data-en="We are a team that designed this website to help you maintain your health and physical fitness.">We are a team that designed this website to help you maintain your health and physical fitness.</p><p data-ar="ونحن نشكر كل شخص قام بزيارة هذا الموقع." data-en="We sincerely thank every person who visited this website.">We sincerely thank every person who visited this website.</p></div>
+<div style="height:28px"></div>
+<div class="coachPublic"><h3 style="margin-top:0" data-ar="صاحب ومطور هذا الموقع" data-en="Owner &amp; Developer">Owner &amp; Developer</h3><p><b>Dr. Yousef Alagamy</b></p><p class="muted" data-ar="هذا الرقم للتواصل مع دكتور يوسف العجمي:" data-en="This number is for contacting Dr. Yousef Alagamy:">This number is for contacting Dr. Yousef Alagamy:</p><p><a class="btn primary" href="tel:01118651198">📞 01118651198</a></p><p style="margin-bottom:0"><b>GOLDEN PROGRAMMING</b></p></div>
+</div>
+</section>
+
+<section id="account" class="page">
+<div class="card"><div class="cardTitle"><h3>👤 حسابي</h3><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="languageSelect" class="btn ghost" style="padding:10px 12px;width:auto;min-width:145px;background:#fff"><option value="ar">العربية</option><option value="en">English</option></select><button id="themeButton" class="btn ghost themeBtn" style="width:auto;margin:0" onclick="toggleTheme()">🌙 الوضع الداكن</button></div></div>
+
+<div id="coachAccountPanel" data-coach-only>
+<form id="coachProfileForm" class="accountCard"><div class="accountAvatar" id="coachAccountAvatar">م</div><div class="profileGrid">
+<div class="field"><label>اسم المدرب</label><input id="accountCName" required></div><div class="field"><label>السن</label><input id="accountCAge" type="number" min="18"></div><div class="field"><label>رقم التواصل</label><input id="accountCPhone"></div><div class="field"><label>اسم المدرب في القائمة</label><input id="accountCKey" disabled></div><div class="field full"><label>الخبرة</label><textarea id="accountCExperience"></textarea></div><div class="field full"><label>الشهادات</label><textarea id="accountCCertificates"></textarea></div><div class="field full"><label>نبذة عنك</label><textarea id="accountCBio"></textarea></div>
+<div class="formActions full"><button class="btn primary">حفظ بيانات الحساب ✓</button></div>
+</div></form>
+</div>
+
+<div id="traineeAccountPanel" data-trainee-only>
+<form id="traineeProfileForm" class="accountCard">
+<div class="accountAvatar" id="traineeAccountAvatar">م</div>
+<div class="profileGrid">
+<div class="field"><label>الاسم</label><input id="accountTName" required></div><div class="field"><label>السن</label><input id="accountTAge" type="number" min="10"></div><div class="field"><label>رقم التواصل</label><input id="accountTPhone"></div><div class="field"><label>الوزن</label><input id="accountTWeight" type="number" step=".1"></div><div class="field"><label>الطول</label><input id="accountTHeight" type="number" step=".1"></div><div class="field"><label>الهدف</label><select id="accountTGoal"><option>خسارة الدهون</option><option>زيادة الوزن</option><option>الحفاظ على الوزن</option><option>تحسين التغذية</option><option>أداء رياضي</option></select></div>
+<div class="field full"><label>الحالة الصحية</label><textarea id="accountTHealth"></textarea></div>
+<div class="field"><label>التاريخ المرضي</label><textarea id="accountTHistory"></textarea></div><div class="field"><label>ضغط الدم</label><input id="accountTBp"></div><div class="field"><label>النبض</label><input id="accountTHr" type="number"></div><div class="field"><label>سكر الدم</label><input id="accountTGlucose"></div><div class="field"><label>أمراض القلب</label><input id="accountTHeart"></div><div class="field"><label>الكوليسترول</label><input id="accountTCholesterol"></div><div class="field"><label>الكلى</label><input id="accountTKidney"></div><div class="field"><label>الكبد</label><input id="accountTLiver"></div><div class="field"><label>الغدة الدرقية</label><input id="accountTThyroid"></div><div class="field"><label>الجهاز الهضمي</label><input id="accountTGi"></div>
+<div class="field"><label>الحساسية الغذائية</label><textarea id="accountTFoodAllergy"></textarea></div><div class="field"><label>الأدوية الحالية</label><textarea id="accountTMedications"></textarea></div><div class="field"><label>عمليات / أمراض سابقة</label><textarea id="accountTPast"></textarea></div><div class="field"><label>النظام الغذائي الحالي</label><input id="accountTDiet"></div><div class="field"><label>عدد الوجبات</label><input id="accountTMeals" type="number"></div><div class="field"><label>الأطعمة الممنوعة</label><textarea id="accountTForbidden"></textarea></div><div class="field"><label>تفضيلات الطعام</label><textarea id="accountTFoodPrefs"></textarea></div><div class="field"><label>الحالة الرياضية</label><select id="accountTFitness"><option>ضعيفة</option><option>متوسطة</option><option>جيدة</option><option>ممتازة</option></select></div><div class="field"><label>ملاحظات رياضية</label><textarea id="accountTFitnessNotes"></textarea></div>
+<div class="field full"><label>مدربك الحالي</label><input id="accountTCoach" disabled></div>
+<div class="formActions full"><button class="btn primary">حفظ بيانات الحساب ✓</button></div>
+</div>
+</form>
+</div>
+</div>
+</section>
+
+</main></div>
+<div id="toast" class="toast"></div>
+
+<script>
+const COACHES=[
+ {key:'abdo',name:'كابتن عبدو'},
+ {key:'mohamed',name:'كابتن محمد'},
+ {key:'yousef',name:'كابتن يوسف'},
+ {key:'yousef-alagamy',name:'كابتن يوسف العجمي'}
+];
+const USER_KEY='nutritrack_users_v1';
+let users=JSON.parse(localStorage.getItem(USER_KEY)||'[]');
+let trainees=JSON.parse(localStorage.getItem('nutritrack_trainees')||'[]');
+let checkins=JSON.parse(localStorage.getItem('nutritrack_checkins')||'[]');
+let coachPlans=JSON.parse(localStorage.getItem('nutritrack_coach_plans')||'[]');
+let coachMessages=JSON.parse(localStorage.getItem('nutritrack_coach_messages')||'[]');
+let currentUser=JSON.parse(localStorage.getItem('nutritrack_current_user')||'null');
+let pendingRegistration=null,currentFilter='all',selectedId=null,traineeActivityTimer=null,selectedProfilePhone='';
+const $=id=>document.getElementById(id);
+
+function saveLocal(){
+ localStorage.setItem(USER_KEY,JSON.stringify(users));
+ localStorage.setItem('nutritrack_trainees',JSON.stringify(trainees));
+ localStorage.setItem('nutritrack_checkins',JSON.stringify(checkins));
+ localStorage.setItem('nutritrack_coach_plans',JSON.stringify(coachPlans));
+ localStorage.setItem('nutritrack_coach_messages',JSON.stringify(coachMessages));
+}
+function coachName(key){return COACHES.find(c=>c.key===key)?.name||key||'غير محدد';}
+function isCoach(){return currentUser?.role==='coach';}
+function isTrainee(){return currentUser?.role==='trainee';}
+function normalizeEmail(v){return String(v||'').trim().toLowerCase();}
+function normalizeUserName(v){return String(v||'').trim().replace(/\s+/gu,' ').toLocaleLowerCase();}
+function validUserName(v){const n=Array.from(String(v||'').trim()).length;return n>=3&&n<=11;}
+function myTrainee(){return isTrainee()?trainees.find(t=>normalizeEmail(t.accountEmail)===normalizeEmail(currentUser.email))||null:null;}
+function myTrainees(){return isCoach()?trainees.filter(t=>t.coachKey===currentUser.coachKey):[];}
+function msg(id,text,type='error'){const el=$(id);if(!el)return;el.textContent=text;el.className='authMsg show '+type;}
+function clearMsgs(){['loginMsg','registerMsg','verifyMsg','secretMsg','forgotMsg','traineeSetupMsg','coachSetupMsg','planMsg','traineeMessageMsg'].forEach(id=>{if($(id))$(id).className='authMsg';});}
+function hashPassword(v){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(h=>Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join(''));}
+function initials(n){return String(n||'م').split(' ').slice(0,2).map(x=>x[0]).join('')||'م';}
+function toast(text){const t=$('toast');t.textContent=text;t.style.display='block';setTimeout(()=>t.style.display='none',2200);}
+function daysSinceLastSeen(t){const raw=t?.lastSeenAt||t?.updatedAt||t?.createdAt;if(!raw)return Infinity;const ts=new Date(raw).getTime();if(isNaN(ts))return Infinity;return Math.max(0,(Date.now()-ts)/86400000);}
+function presenceInfo(t){const d=daysSinceLastSeen(t);if(d<3)return{key:'green',label:'نشط',text:'نشط'};if(d<14)return{key:'yellow',label:'منقطع',text:`منقطع منذ ${Math.floor(d)} يوم`};return{key:'red',label:'منقطع',text:`منقطع منذ ${Math.floor(d)} يوم`};}
+function isDisconnected(t){const k=presenceInfo(t).key;return k==='yellow'||k==='red';}
+
+const HEALTH_INTERVAL_MS=2*24*60*60*1000;
+function healthMessagesForTrainee(traineeId){return coachMessages.filter(m=>m&&m.type==='health-checkin'&&Number(m.traineeId)===Number(traineeId)).sort((a,b)=>new Date(b.recordedAt||b.createdAt||0)-new Date(a.recordedAt||a.createdAt||0));}
+function latestHealthCheck(t){return t?healthMessagesForTrainee(t.id)[0]||null:null;}
+function daysUntilHealthAllowed(t){const last=latestHealthCheck(t);if(!last)return 0;const ts=new Date(last.recordedAt||last.createdAt||0).getTime();if(!ts||isNaN(ts))return 0;return Math.max(0,Math.ceil((HEALTH_INTERVAL_MS-(Date.now()-ts))/86400000));}
+function applyLatestHealthToTrainees(){for(const t of trainees){const h=latestHealthCheck(t);if(h)t.latestHealth={bloodPressure:h.bloodPressure||'',heartRate:h.heartRate||'',bloodGlucose:h.bloodGlucose||'',notes:h.notes||'',recordedAt:h.recordedAt||h.createdAt||''};}saveLocal();}
+function renderHealthCheck(){const t=myTrainee();if(!t){$('healthCheckStatus').textContent='Complete your trainee profile first.';$('healthCheckForm').style.display='none';return;}$('healthDateInput').value=new Date().toISOString().slice(0,10);const latest=latestHealthCheck(t),left=daysUntilHealthAllowed(t),btn=$('healthCheckSubmit');if(latest){$('healthCheckStatus').innerHTML=`<b>Last submission:</b> ${new Date(latest.recordedAt||latest.createdAt).toLocaleString('en-GB')}<br><span class="muted">${left>0?'You can send the next measurement after '+left+' day'+(left===1?'':'s')+'.':'You can send a new measurement now.'}</span>`;}else{$('healthCheckStatus').innerHTML='<b>No health check has been submitted yet.</b><br><span class="muted">Please enter your blood pressure, pulse, and blood glucose.</span>';}btn.disabled=left>0;btn.style.opacity=left>0?'.55':'1';$('myLatestHealth').innerHTML=latest?`<div class="healthGrid"><div class="healthValue"><span>Blood Pressure</span><b>${latest.bloodPressure||'—'}</b></div><div class="healthValue"><span>Heart Rate</span><b>${latest.heartRate?latest.heartRate+' bpm':'—'}</b></div><div class="healthValue"><span>Blood Glucose</span><b>${latest.bloodGlucose||'—'}</b></div></div><div class="healthStamp">${latest.recordedAt?new Date(latest.recordedAt).toLocaleString('en-GB'):''}${latest.notes?`<br><b>Notes:</b> ${latest.notes}`:''}</div>`:'<div class="empty">No measurements submitted yet.</div>';}
+async function submitHealthCheck(e){e.preventDefault();if(!isTrainee())return;const t=myTrainee();if(!t)return;const left=daysUntilHealthAllowed(t);if(left>0)return msg('healthCheckMsg','You can submit a new health check after '+left+' day'+(left===1?'':'s')+'.');const bp=$('healthBpInput').value.trim(),hr=$('healthHrInput').value.trim(),glucose=$('healthGlucoseInput').value.trim(),notes=$('healthNotesInput').value.trim(),date=$('healthDateInput').value||new Date().toISOString().slice(0,10);if(!bp||!hr||!glucose)return msg('healthCheckMsg','Please complete blood pressure, pulse, and blood glucose.');const item={type:'health-checkin',traineeId:t.id,traineeName:t.name,coachKey:t.coachKey,bloodPressure:bp,heartRate:hr,bloodGlucose:glucose,notes,recordedAt:new Date(date+'T12:00:00').toISOString(),createdAt:new Date().toISOString(),read:false};try{const r=await fetch('/api/messages/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(item)});const d=await r.json();if(!r.ok)return msg('healthCheckMsg',d.message||'Could not send the health check.');coachMessages.push(d.message||item);applyLatestHealthToTrainees();msg('healthCheckMsg','Your health measurements were sent to your coach successfully ✓','ok');$('healthBpInput').value='';$('healthHrInput').value='';$('healthGlucoseInput').value='';$('healthNotesInput').value='';renderHealthCheck();}catch(err){msg('healthCheckMsg','Could not connect to the server.');}}
+
+window.showAuth=function(which){
+ clearMsgs();
+ ['authLogin','authRegister','authVerify','authSecret','authRoles','authTraineeSetup','authCoachSetup','authForgot'].forEach(id=>$(id).style.display='none');
+ const map={login:'authLogin',register:'authRegister',verify:'authVerify',secret:'authSecret',roles:'authRoles',traineeSetup:'authTraineeSetup',coachSetup:'authCoachSetup',forgot:'authForgot'};
+ $(map[which]||'authLogin').style.display='block';
+ if(which==='secret')requestRoleCode();
+};
+
+async function loadCoachOptions(){
+ let remote={coaches:[],availableCoachKeys:[]};
+ try{const r=await fetch('/api/app/bootstrap');if(r.ok)remote=await r.json();}catch(e){}
+ const claimed=new Set(Array.isArray(remote.coaches)?remote.coaches.map(c=>c.coachKey).filter(Boolean):[]);
+ const options=(Array.isArray(remote.coachOptions)?remote.coachOptions:COACHES).filter(c=>!claimed.has(c.key));
+ return options;
+}
+async function populateCoachSelect(el,mode='trainee'){
+ const options=mode==='available'?await loadCoachOptions():COACHES;
+ el.innerHTML=options.length?options.map(c=>`<option value="${c.key}">${c.name}</option>`).join(''):'<option value="">لا يوجد مدرب متاح حاليًا</option>';
+}
+window.beginProfileSetup=async function(role){
+ clearMsgs();
+ if(!pendingRegistration)return showAuth('register');
+ if(role==='trainee'){
+  $('setupTName').value=pendingRegistration.name||'';
+  await populateCoachSelect($('setupTCoach'),'trainee');
+  showAuth('traineeSetup');
+ }else{
+  $('setupCName').value=pendingRegistration.name||'';
+  await populateCoachSelect($('setupCKey'),'available');
+  showAuth('coachSetup');
+ }
+};
+
+async function finishSetup(role,profile){
+ const p={...pendingRegistration,...profile,role,createdAt:new Date().toISOString()};
+ if(!validUserName(p.name))return{ok:false,message:'الاسم يجب أن يكون من 3 إلى 11 حرفًا.'};
+ if(users.some(u=>normalizeEmail(u.email)===normalizeEmail(p.email)))return{ok:false,message:'هذا الإيميل مسجل بالفعل.'};
+ if(users.some(u=>normalizeUserName(u.name)===normalizeUserName(p.name)))return{ok:false,message:'الاسم ده مستخدم بالفعل، اختار اسم مختلف.'};
+ try{
+  const r=await fetch('/api/users/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(p)});
+  const d=await r.json();
+  if(!r.ok)return{ok:false,message:d.message||'تعذر حفظ بيانات الحساب.'};
+  const saved={...p,...(d.user||{})};
+  users=users.filter(u=>normalizeEmail(u.email)!==normalizeEmail(saved.email));
+  users.push(saved);saveLocal();currentUser=saved;localStorage.setItem('nutritrack_current_user',JSON.stringify(saved));document.body.classList.add('authed');$('authShell').style.display='none';applyCurrentUser(saved);
+  return{ok:true,user:saved};
+ }catch(e){return{ok:false,message:'تعذر الاتصال بالسيرفر. تأكد أن NutriTrack شغال.'};}
+}
+async function syncProfileToServer(u){try{await fetch('/api/users/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(u)});}catch(e){}}
+async function syncTraineeToServer(t){try{await fetch('/api/trainees/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(t)});}catch(e){}}
+
+$('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();
+ const name=$('regName').value.trim(),email=$('regEmail').value.trim().toLowerCase(),p=$('regPassword').value,p2=$('regPassword2').value;
+ if(!validUserName(name))return msg('registerMsg','الاسم يجب أن يكون من 3 إلى 11 حرفًا.');
+ if(users.some(x=>normalizeUserName(x.name)===normalizeUserName(name)))return msg('registerMsg','الاسم ده مستخدم بالفعل، اختار اسم مختلف.');
+ if(p!==p2)return msg('registerMsg','كلمتا المرور غير متطابقتين.');
+ if(p.length<8)return msg('registerMsg','كلمة المرور يجب أن تكون 8 أحرف على الأقل.');
+ if(users.some(x=>normalizeEmail(x.email)===email))return msg('registerMsg','الإيميل ده مسجل بالفعل. سجل دخول بدل إنشاء حساب جديد.');
+ pendingRegistration={name,email,passwordHash:await hashPassword(p)};
+ try{const r=await fetch('/api/send-verification',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json();if(!r.ok)return msg('registerMsg',d.message||'تعذر إرسال كود التأكيد.');$('verifyCode').value='';showAuth('verify');}catch(e){msg('registerMsg','تعذر الاتصال بالسيرفر. تأكد أن NutriTrack شغال.');}
+});
+$('verifyForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();if(!pendingRegistration)return showAuth('register');
+ const code=$('verifyCode').value.trim();if(!/^\d{6}$/.test(code))return msg('verifyMsg','اكتب الكود المكون من 6 أرقام.');
+ try{const r=await fetch('/api/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:pendingRegistration.email,code})});const d=await r.json();if(!r.ok)return msg('verifyMsg',d.message||'كود التأكيد غير صحيح.');msg('verifyMsg','تم تأكيد بريدك الإلكتروني بنجاح ✓','ok');setTimeout(()=>showAuth('secret'),450);}catch(e){msg('verifyMsg','تعذر الاتصال بالسيرفر.');}
+});
+$('resendVerifyBtn').addEventListener('click',async()=>{
+ clearMsgs();if(!pendingRegistration)return showAuth('register');const b=$('resendVerifyBtn');b.disabled=true;
+ try{const r=await fetch('/api/send-verification',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:pendingRegistration.email})});const d=await r.json();if(!r.ok)return msg('verifyMsg',d.message||'تعذر إعادة إرسال الكود.');msg('verifyMsg','تم إرسال كود جديد إلى إيميلك ✓','ok');$('verifyCode').value='';}catch(e){msg('verifyMsg','تعذر الاتصال بالسيرفر.');}finally{setTimeout(()=>b.disabled=false,15000);}
+});
+let roleCodeRequestId='';
+
+async function requestRoleCode(){
+ roleCodeRequestId='';$('roleCode').value='';
+ try{
+  const r=await fetch('/api/role-code/request',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.message||'تعذر إرسال كود الصلاحية.');
+  roleCodeRequestId=String(d.requestId||'');
+  if(!roleCodeRequestId)throw new Error('تعذر إنشاء جلسة كود الصلاحية.');
+ }catch(e){msg('secretMsg',e.message||'تعذر الاتصال بالسيرفر.');}
+}
+
+$('secretForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();const code=$('roleCode').value.trim();
+ if(!roleCodeRequestId)return msg('secretMsg','كود الصلاحية لم يتم طلبه. افتح الصفحة من جديد.');
+ try{const r=await fetch('/api/role-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({requestId:roleCodeRequestId,code})});const d=await r.json();if(!r.ok)return msg('secretMsg',d.message||'الكود غير صحيح.');roleCodeRequestId='';$('roleCode').value='';showAuth('roles');}catch(e){msg('secretMsg','تعذر الاتصال بالسيرفر.');}
+});
+$('traineeSetupForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();
+ const profile={name:$('setupTName').value.trim(),phone:$('setupTPhone').value.trim(),age:+$('setupTAge').value,weight:+$('setupTWeight').value,startWeight:+$('setupTWeight').value,height:+$('setupTHeight').value||0,goal:$('setupTGoal').value,healthNotes:$('setupTHealth').value.trim()||'لا يوجد',medicalHistory:$('setupTHistory').value.trim(),bp:$('setupTBp').value.trim(),hr:+$('setupTHr').value||0,glucose:$('setupTGlucose').value.trim(),heartDisease:$('setupTHeart').value.trim(),cholesterol:$('setupTCholesterol').value.trim(),kidney:$('setupTKidney').value.trim(),liver:$('setupTLiver').value.trim(),thyroid:$('setupTThyroid').value.trim(),gastrointestinal:$('setupTGi').value.trim(),foodAllergy:$('setupTFoodAllergy').value.trim(),medications:$('setupTMedications').value.trim(),pastConditions:$('setupTPast').value.trim(),currentDiet:$('setupTDiet').value.trim(),mealsPerDay:+$('setupTMeals').value||0,forbiddenFoods:$('setupTForbidden').value.trim(),foodPreferences:$('setupTFoodPrefs').value.trim(),fitnessLevel:$('setupTFitness').value,fitnessNotes:$('setupTFitnessNotes').value.trim(),coachKey:$('setupTCoach').value,status:'pending',follow:'جديد',online:true,lastSeenAt:new Date().toISOString()};
+ const result=await finishSetup('trainee',profile);if(!result.ok)return msg('traineeSetupMsg',result.message);
+ const t={id:Date.now(),accountEmail:currentUser.email,...profile,createdAt:new Date().toISOString()};trainees=trainees.filter(x=>normalizeEmail(x.accountEmail)!==normalizeEmail(currentUser.email));trainees.push(t);saveLocal();await syncTraineeToServer(t);toast('تم إرسال بياناتك للمدرب ✓');showPage('checkin');
+});
+$('coachSetupForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();
+ const profile={name:$('setupCName').value.trim(),age:+$('setupCAge').value,phone:$('setupCPhone').value.trim(),coachKey:$('setupCKey').value,experience:$('setupCExperience').value.trim(),certificates:$('setupCCertificates').value.trim(),bio:$('setupCBio').value.trim()};
+ const result=await finishSetup('coach',profile);if(!result.ok)return msg('coachSetupMsg',result.message);toast('تم إنشاء حساب المدرب ✓');showPage('dashboard');
+});
+
+window.logoutNutri=function(){
+ if(traineeActivityTimer){clearInterval(traineeActivityTimer);traineeActivityTimer=null;}
+ const t=myTrainee();
+ if(t){t.online=false;saveLocal();}
+ if(t&&currentUser?.email){fetch('/api/activity/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:currentUser.email})}).catch(()=>{});}
+ localStorage.removeItem('nutritrack_current_user');currentUser=null;document.body.classList.remove('authed');$('authShell').style.display='grid';showAuth('login');
+};
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();const email=$('loginEmail').value.trim().toLowerCase(),p=$('loginPassword').value;const u=users.find(x=>normalizeEmail(x.email)===email);if(!u)return msg('loginMsg','الإيميل أو كلمة المرور غير صحيحة.');const h=await hashPassword(p);if(h!==u.passwordHash)return msg('loginMsg','الإيميل أو كلمة المرور غير صحيحة.');
+ currentUser=u;localStorage.setItem('nutritrack_current_user',JSON.stringify(u));document.body.classList.add('authed');$('authShell').style.display='none';await refreshFromServer();applyCurrentUser(u);
+});
+$('forgotForm').addEventListener('submit',async e=>{
+ e.preventDefault();clearMsgs();const email=$('forgotEmail').value.trim().toLowerCase();if(!users.some(x=>normalizeEmail(x.email)===email))return msg('forgotMsg','الإيميل ده مش مسجل عندنا.');
+ try{const r=await fetch('/api/send-reset-link',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});const d=await r.json();if(!r.ok)return msg('forgotMsg',d.message||'تعذر إرسال الرابط.');msg('forgotMsg','تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني ✓','ok');}catch(e){msg('forgotMsg','تعذر الاتصال بالسيرفر.');}
+});
+
+let serverCoaches=[];
+async function refreshFromServer(){
+ try{
+  const b=await fetch('/api/app/bootstrap');if(b.ok){const d=await b.json();serverCoaches=Array.isArray(d.coaches)?d.coaches:[];}
+  if(isCoach()&&currentUser?.coachKey){const r=await fetch('/api/trainees/by-coach?coachKey='+encodeURIComponent(currentUser.coachKey));if(r.ok){const d=await r.json();if(Array.isArray(d.trainees)){for(const remote of d.trainees){const i=trainees.findIndex(t=>String(t.id)===String(remote.id)||normalizeEmail(t.accountEmail)===normalizeEmail(remote.accountEmail));if(i>=0)trainees[i]={...trainees[i],...remote};else trainees.push(remote);}}}}
+  if(isTrainee()&&currentUser?.email){const r=await fetch('/api/trainee/by-email?email='+encodeURIComponent(currentUser.email));if(r.ok){const d=await r.json();if(d.trainee){const i=trainees.findIndex(t=>normalizeEmail(t.accountEmail)===normalizeEmail(currentUser.email));if(i>=0)trainees[i]={...trainees[i],...d.trainee};else trainees.push(d.trainee);}}}
+  if(isTrainee()&&myTrainee()){const r=await fetch('/api/plans/by-trainee?email='+encodeURIComponent(currentUser.email));if(r.ok){const d=await r.json();if(Array.isArray(d.plans))coachPlans=coachPlans.filter(p=>Number(p.traineeId)!==Number(myTrainee().id)).concat(d.plans);}}
+  if(isCoach()&&currentUser?.coachKey){const r=await fetch('/api/messages/by-coach?coachKey='+encodeURIComponent(currentUser.coachKey));if(r.ok){const d=await r.json();if(Array.isArray(d.messages))coachMessages=coachMessages.filter(m=>m.coachKey!==currentUser.coachKey).concat(d.messages);}}
+  applyLatestHealthToTrainees();
+  saveLocal();
+ }catch(e){}
+}
+
+function applyCurrentUser(u){
+ const coach=u.role==='coach';
+ document.querySelectorAll('[data-coach-only]').forEach(el=>el.style.display=coach?'':'none');
+ document.querySelectorAll('[data-trainee-only]').forEach(el=>el.style.display=!coach?'':'none');
+ const home=document.querySelector('.nav button[data-page="dashboard"]');
+ if(home)home.dataset.page=coach?'dashboard':'traineeHome';
+ $('sideAvatar').textContent=initials(u.name);$('sideAccountText').innerHTML=`<b style="color:white">${u.name||'الحساب'}</b><br>${coach?'حساب المدرب':'حساب المتدرب'}<br><small>${u.email||''}</small>`;
+ if(coach)showPage('dashboard');else{startTraineeActivity();showPage('traineeHome');}
+}
+function titles(id){const map={dashboard:['الرئيسية','دي نظرة سريعة على حالة متدربيك.'],traineeHome:['الرئيسية','تابع مدربك وخطة المتابعة الخاصة بك.'],trainees:['المتدربين','هنا يظهر متدربوك أنت فقط.'],profile:['ملف المتدرب','بيانات المتدرب والمتابعة الخاصة به.'],checkin:['المتابعة','خطة المدرب ورسائل المتدرب.'],reports:['التقارير','بيانات متدربيك فقط.'],about:['About Us','Learn more about the team behind NutriTrack.'],account:['حسابي','بيانات حسابك التي تظهر للطرف الآخر عند الحاجة.']};return map[id]||['NutriTrack',''];}
+
+function showPage(id){
+ if(!isCoach()&&id==='dashboard')id='traineeHome';
+ if(id==='trainees'&&!isCoach())return;
+ if(id==='reports'&&!isCoach())return;
+ if(id==='profile'&&!isCoach())return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ const target=$(id);if(!target)return;target.classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ const t=titles(id);$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
+ if(id==='dashboard')renderDashboard();
+ if(id==='traineeHome')renderTraineeHome();
+ if(id==='trainees')renderTrainees();
+ if(id==='checkin')renderCheckin();
+ if(id==='reports')renderReports();
+ if(id==='account')renderAccount();
+}
+
+function renderDashboard(){
+ const arr=myTrainees();
+ $('statTotal').textContent=arr.length;
+ $('statPending').textContent=arr.filter(x=>x.status==='pending').length;
+ const ids=new Set(arr.map(t=>Number(t.id)));
+ $('statDone').textContent=checkins.filter(c=>ids.has(Number(c.trainee))).length;
+ $('statMessages').textContent=coachMessages.filter(m=>m.coachKey===currentUser.coachKey&&!m.read).length;
+ $('needsFollow').innerHTML=arr.filter(x=>x.status==='pending').map(x=>`<div class="alert"><span class="dot"></span><div><b>${x.name}</b><small class="muted">${x.phone||'—'} • ${x.goal||'—'}</small></div><button class="btn ghost" style="margin-right:auto;padding:7px 10px" onclick="openProfile(${x.id})">فتح</button></div>`).join('')||'<div class="empty">لا توجد طلبات جديدة.</div>';
+ $('recentMessages').innerHTML=coachMessages.filter(m=>m.coachKey===currentUser.coachKey).slice().reverse().slice(0,5).map(m=>m.type==='health-checkin'?`<div class="messageBox"><b>${m.traineeName} — Health Check</b><p style="margin:7px 0 0">BP: ${m.bloodPressure||'—'} • Pulse: ${m.heartRate||'—'} bpm • Glucose: ${m.bloodGlucose||'—'}</p></div>`:`<div class="messageBox"><b>${m.traineeName}</b><p style="margin:7px 0 0">${m.text||'—'}</p></div>`).join('')||'<div class="empty">لا توجد رسائل.</div>';
+ renderBars('dashboardChart',arr.map(x=>x.weight));
+}
+function renderTrainees(){
+ const q=($('searchInput')?.value||'').trim();
+ const arr=myTrainees().filter(x=>{
+  const match=!q||String(x.name||'').includes(q)||String(x.phone||'').includes(q);
+  if(!match)return false;
+  if(currentFilter==='disconnected')return isDisconnected(x);
+  return currentFilter==='all'||x.status===currentFilter;
+ });
+ $('traineeGrid').innerHTML=arr.map(x=>{
+  const p=presenceInfo(x);
+  const badge=p.key==='green'?`<span class="badge green">${p.text}</span>`:p.key==='yellow'?`<span class="badge yellow">${p.text}</span>`:`<span class="badge red">${p.text}</span>`;
+  return `<div class="traineeCard"><div class="traineeTop"><div class="avatar">${initials(x.name)}</div>${badge}</div><h3>${x.name}</h3><div class="traineeMeta">${x.goal||'—'} • ${x.follow||'جديد'}</div><div class="miniStats"><div class="mini"><span>الوزن</span><b>${x.weight||'—'} kg</b></div><div class="mini"><span>السن</span><b>${x.age||'—'}</b></div><div class="mini"><span>الطول</span><b>${x.height||'—'} cm</b></div><div class="mini"><span>الحالة</span><b>${p.text}</b></div></div><button class="btn ghost" style="width:100%" onclick="openProfile(${x.id})">فتح الملف ←</button></div>`;
+ }).join('')||'<div class="empty" style="grid-column:1/-1">لا توجد ملفات مطابقة.</div>';
+}
+function filterTrainees(f,el){currentFilter=f;document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderTrainees();}
+
+function openProfile(id){
+ selectedId=id;
+ const x=myTrainees().find(t=>Number(t.id)===Number(id));
+ if(!x)return;
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('profile').classList.add('active');
+ const t=titles('profile');$('pageTitle').textContent=t[0];$('pageSubtitle').textContent=t[1];
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page==='profile'));
+ $('profileName').textContent=x.name;$('profileMeta').textContent=`${x.age||'—'} سنة • ${x.goal||'—'} • ${x.phone||'—'}`;$('profileAvatar').textContent=initials(x.name);
+ const current=Number(x.weight||0),startWeight=Number(x.startWeight||x.weight||0);
+ const rows=checkins.filter(c=>Number(c.trainee)===Number(id)).slice().reverse();
+ const previous=rows.length>1?Number(rows[1].weight||current):startWeight;
+ const weekDiff=current-previous,startDiff=current-startWeight;
+ $('pWeight').textContent=(x.weight||'—')+' kg';
+ $('pChange').textContent=(startDiff<=0?'↓ ':'↑ ')+Math.abs(startDiff).toFixed(1)+' kg';
+ $('pHeight').textContent=(x.height||'—')+' cm';
+ const presence=presenceInfo(x);
+ $('pStatus').textContent=x.status==='pending'?'محتاج متابعة':presence.text;
+ $('pStatus').className='badge '+presence.key;
+ $('pPhone').textContent=x.phone||'—';$('pGoal').textContent=x.goal||'—';
+ const latestHealth=latestHealthCheck(x);
+ let healthDisplay=x.healthNotes||'لا توجد ملاحظات';
+ if(latestHealth){healthDisplay+=`<br><br><b>Latest measurements:</b><br>Blood Pressure: ${latestHealth.bloodPressure||'—'}<br>Heart Rate: ${latestHealth.heartRate||'—'} bpm<br>Blood Glucose: ${latestHealth.bloodGlucose||'—'}<br><small>${latestHealth.recordedAt?new Date(latestHealth.recordedAt).toLocaleString('en-GB'):''}</small>`;}
+ $('healthText').innerHTML=healthDisplay;
+ $('healthBadge').textContent=latestHealth?'Latest health check':'No recent check';
+ $('healthBadge').className='badge '+(latestHealth?'green':'gray');
+ $('pMedicalHistory').textContent=x.medicalHistory||'—';$('pHealthBp').textContent=x.bp||'—';$('pHealthHr').textContent=x.hr||'—';$('pHealthGlucose').textContent=x.glucose||'—';$('pHealthHeart').textContent=x.heartDisease||'—';$('pHealthCholesterol').textContent=x.cholesterol||'—';$('pHealthKidney').textContent=x.kidney||'—';$('pHealthLiver').textContent=x.liver||'—';$('pHealthThyroid').textContent=x.thyroid||'—';$('pHealthGi').textContent=x.gastrointestinal||'—';$('pFoodAllergy').textContent=x.foodAllergy||'—';$('pMedications').textContent=x.medications||'—';$('pPastHealth').textContent=(x.pastConditions||'—')+' | '+(x.healthNotes||'لا توجد ملاحظات');$('pDiet').textContent=x.currentDiet||'—';$('pMeals').textContent=x.mealsPerDay||'—';$('pForbiddenFoods').textContent=x.forbiddenFoods||'—';$('pFoodPrefs').textContent=x.foodPreferences||'—';$('pFitness').textContent=x.fitnessLevel||'—';$('pFitnessNotes').textContent=x.fitnessNotes||'—';
+ $('pWeekDiff').textContent=(weekDiff<=0?'↓ ':'↑ ')+Math.abs(weekDiff).toFixed(1)+' kg';$('pStartDiff').textContent=(startDiff<=0?'↓ ':'↑ ')+Math.abs(startDiff).toFixed(1)+' kg';
+ const av=rows.map(r=>Number(r.adherence)).filter(v=>!isNaN(v));const avg=av.length?Math.round(av.reduce((a,b)=>a+b,0)/av.length):0;$('pAdherence').textContent=av.length?avg+'%':'لا توجد بيانات';
+ let progressLabel='مستقر',progressClass='green';
+ if((x.goal||'').includes('خسارة')&&startDiff<0)progressLabel='تقدم جيد';else if((x.goal||'').includes('زيادة')&&startDiff>0)progressLabel='تقدم جيد';else if(Math.abs(startDiff)>0){progressLabel='يحتاج متابعة';progressClass='yellow';}
+ if(Math.abs(startDiff)>Math.max(5,startWeight*0.1)){progressLabel='يحتاج اهتمام';progressClass='red';}
+ $('pProgressStatus').textContent=progressLabel;$('pProgressStatus').className='badge '+progressClass;
+ renderBars('profileProgressChart',[startWeight,...rows.slice().reverse().map(r=>Number(r.weight||0))]);
+ $('profileTable').innerHTML=rows.length?rows.map(c=>`<tr><td>أسبوع ${c.week}</td><td>${c.date||'—'}</td><td><b>${c.weight} kg</b></td><td>${c.nutrition||'—'}</td><td>${c.exercise||'—'}</td><td>${c.adherence??'—'}%</td><td>${c.traineeNotes||'—'}</td><td>${c.coachNotes||c.notes||'—'}</td><td>${c.nextChanges||'—'}</td></tr>`).join(''):'<tr><td colspan="9" class="empty">لا توجد متابعات بعد.</td></tr>';
+ const contact=$('pContactActions');if(contact){contact.style.display=isDisconnected(x)&&x.phone?'flex':'none';selectedProfilePhone=x.phone||'';$('pCallLink').href=x.phone?'tel:'+String(x.phone).replace(/\s+/g,''):'#';}
+}
+$('pCopyPhone').addEventListener('click',()=>{if(!selectedProfilePhone)return toast('لا يوجد رقم متاح.');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(String(selectedProfilePhone)).then(()=>toast('تم نسخ الرقم ✓')).catch(()=>toast(String(selectedProfilePhone)));else toast(String(selectedProfilePhone));});
+function renderBars(id,vals){const el=$(id);if(!el)return;if(!vals.length){el.innerHTML='<div class="empty">لا توجد بيانات.</div>';return;}const nums=vals.map(Number).filter(v=>!isNaN(v)&&v>0);if(!nums.length){el.innerHTML='<div class="empty">لا توجد بيانات.</div>';return;}const max=Math.max(...nums),min=Math.min(...nums),range=max-min||1;el.innerHTML=nums.slice(0,10).map((v,i)=>`<div class="barWrap"><div><div class="bar" style="height:${55+((v-min)/range)*125}px" title="${v} kg"></div><div class="barLabel">${i+1}</div></div></div>`).join('');}
+
+function renderCheckin(){
+ if(isCoach()){$('planTrainee').innerHTML=myTrainees().filter(x=>x.status!=='inactive').map(x=>`<option value="${x.id}">${x.name}</option>`).join('');renderCoachMessages();}else renderTraineePlans();
+}
+$('healthCheckForm').addEventListener('submit',submitHealthCheck);
+$('coachPlanForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!isCoach())return;
+ const traineeId=+$('planTrainee').value,t=myTrainees().find(x=>Number(x.id)===traineeId);if(!t)return msg('planMsg','المتدرب غير تابع لك.');
+ const plan={traineeId,coachKey:currentUser.coachKey,traineeName:t.name,week:+$('planWeek').value,food:$('planFood').value.trim(),avoid:$('planAvoid').value.trim(),exercise:$('planExercise').value.trim(),fitnessLevel:$('planFitness').value,adherence:+$('planAdherence').value||0,notes:$('planNotes').value.trim(),nextChanges:$('planNextChanges').value.trim(),date:new Date().toISOString().slice(0,10)};
+ coachPlans.push(plan);checkins.push({trainee:traineeId,week:plan.week,date:plan.date,weight:t.weight,nutrition:plan.food,exercise:plan.exercise,fitnessLevel:plan.fitnessLevel,adherence:plan.adherence,notes:plan.notes,nextChanges:plan.nextChanges});saveLocal();
+ try{await fetch('/api/plans/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(plan)});}catch(e){}
+ toast('تم إرسال المتابعة للمتدرب ✓');e.target.reset();renderCheckin();
+});
+function renderCoachMessages(){const id=+$('planTrainee').value||0;const list=coachMessages.filter(m=>m.coachKey===currentUser.coachKey&&(!id||Number(m.traineeId)===id));$('coachMessagesList').innerHTML=list.length?list.map(m=>`<div class="messageBox"><b>${m.traineeName}</b><span class="muted" style="float:left">${m.createdAt?new Date(m.createdAt).toLocaleDateString('ar-EG'):''}</span><p>${m.text}</p></div>`).join(''):'<div class="empty">لا توجد رسائل لهذا المتدرب.</div>';}
+$('planTrainee').addEventListener('change',renderCoachMessages);
+function renderTraineePlans(){const t=myTrainee();if(!t){$('traineePlans').innerHTML='<div class="empty">أكمل ملفك أولًا.</div>';return;}const list=coachPlans.filter(p=>Number(p.traineeId)===Number(t.id)).slice().reverse();$('traineePlans').innerHTML=list.length?list.map(p=>`<div class="planBox"><b>الأسبوع ${p.week}</b><div style="margin-top:10px"><b>هتاكل إيه؟</b><p>${p.food||'—'}</p><b>هتمنع إيه؟</b><p>${p.avoid||'—'}</p><b>الرياضة</b><p>${p.exercise||'—'}</p><b>التقييم الرياضي:</b> ${p.fitnessLevel||'—'}<p><b>الالتزام:</b> ${p.adherence??'—'}%</p><b>ملاحظات</b><p>${p.notes||'—'}</p><b>تعديلات الأسبوع القادم</b><p>${p.nextChanges||'—'}</p></div></div>`).join(''):'<div class="empty">مدربك لم يرسل متابعة بعد.</div>';}
+$('traineeMessageForm').addEventListener('submit',async e=>{e.preventDefault();const t=myTrainee();if(!t)return;const text=$('traineeMessageText').value.trim();if(!text)return;const m={traineeId:t.id,traineeName:t.name,coachKey:t.coachKey,text};coachMessages.push(m);saveLocal();try{await fetch('/api/messages/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(m)});}catch(e){}msg('traineeMessageMsg','تم إرسال رسالتك للمدرب ✓','ok');$('traineeMessageText').value='';});
+function renderTraineeHome(){const t=myTrainee();if(!t){$('myCoachCard').innerHTML='<div class="empty">أكمل بياناتك واختر مدربك أولًا.</div>';return;}const c=users.find(u=>u.role==='coach'&&u.coachKey===t.coachKey)||serverCoaches.find(u=>u.role==='coach'&&u.coachKey===t.coachKey);$('myCoachCard').innerHTML=c?`<div class="coachPublic"><div class="person"><div class="avatar">${initials(c.name)}</div><div><b>${c.name}</b><small>${c.phone||'—'}</small></div></div><p><b>الخبرة:</b> ${c.experience||'—'}</p><p><b>الشهادات:</b> ${c.certificates||'—'}</p><p><b>نبذة:</b> ${c.bio||'—'}</p></div>`:`<div class="empty">${coachName(t.coachKey)} لم يكمل ملفه بعد.</div>`;$('traineeQuickInfo').innerHTML=`<div class="listItem"><span>الاسم</span><b>${t.name}</b></div><div class="listItem"><span>السن</span><b>${t.age||'—'}</b></div><div class="listItem"><span>الوزن</span><b>${t.weight||'—'} kg</b></div><div class="listItem"><span>الهدف</span><b>${t.goal||'—'}</b></div>`;const p=coachPlans.filter(x=>Number(x.traineeId)===Number(t.id)).slice(-1)[0];$('traineeLatestPlan').innerHTML=p?`<div class="planBox"><b>الأسبوع ${p.week}</b><p>${p.food||'لا توجد تفاصيل غذائية.'}</p><p><b>الرياضة:</b> ${p.exercise||'—'}</p></div>`:'<div class="empty">لا توجد متابعة مرسلة حتى الآن.</div>';}
+function renderReports(){const a=myTrainees(),avg=a.length?(a.reduce((s,x)=>s+Number(x.weight||0),0)/a.length).toFixed(1):'0';$('reportTotal').textContent=a.length;$('reportActive').textContent=a.filter(x=>x.status==='active').length;$('reportPending').textContent=a.filter(x=>x.status==='pending').length;$('reportAvg').textContent=avg+' kg';renderBars('reportChart',a.map(x=>x.weight));}
+function renderAccount(){
+ if(!currentUser)return;
+ if(isCoach()){
+  $('accountCName').value=currentUser.name||'';$('accountCAge').value=currentUser.age||'';$('accountCPhone').value=currentUser.phone||'';$('accountCKey').value=coachName(currentUser.coachKey);$('accountCExperience').value=currentUser.experience||'';$('accountCCertificates').value=currentUser.certificates||'';$('accountCBio').value=currentUser.bio||'';$('coachAccountAvatar').textContent=initials(currentUser.name);
+ }else{
+  const t=myTrainee();$('accountTName').value=t?.name||currentUser.name||'';$('accountTAge').value=t?.age||'';$('accountTPhone').value=t?.phone||'';$('accountTWeight').value=t?.weight||'';$('accountTHeight').value=t?.height||'';$('accountTGoal').value=t?.goal||'خسارة الدهون';$('accountTHealth').value=t?.healthNotes||'لا يوجد';$('accountTHistory').value=t?.medicalHistory||'';$('accountTBp').value=t?.bp||'';$('accountTHr').value=t?.hr||'';$('accountTGlucose').value=t?.glucose||'';$('accountTHeart').value=t?.heartDisease||'';$('accountTCholesterol').value=t?.cholesterol||'';$('accountTKidney').value=t?.kidney||'';$('accountTLiver').value=t?.liver||'';$('accountTThyroid').value=t?.thyroid||'';$('accountTGi').value=t?.gastrointestinal||'';$('accountTFoodAllergy').value=t?.foodAllergy||'';$('accountTMedications').value=t?.medications||'';$('accountTPast').value=t?.pastConditions||'';$('accountTDiet').value=t?.currentDiet||'';$('accountTMeals').value=t?.mealsPerDay||'';$('accountTForbidden').value=t?.forbiddenFoods||'';$('accountTFoodPrefs').value=t?.foodPreferences||'';$('accountTFitness').value=t?.fitnessLevel||'متوسطة';$('accountTFitnessNotes').value=t?.fitnessNotes||'';$('accountTCoach').value=t?coachName(t.coachKey):'غير محدد';$('traineeAccountAvatar').textContent=initials(t?.name||currentUser.name);
+ }
+}
+$('coachProfileForm').addEventListener('submit',async e=>{e.preventDefault();if(!isCoach())return;const next={...currentUser,name:$('accountCName').value.trim(),age:+$('accountCAge').value,phone:$('accountCPhone').value.trim(),experience:$('accountCExperience').value.trim(),certificates:$('accountCCertificates').value.trim(),bio:$('accountCBio').value.trim()};if(!validUserName(next.name))return toast('الاسم يجب أن يكون من 3 إلى 11 حرفًا.');if(users.some(u=>u.email!==currentUser.email&&normalizeUserName(u.name)===normalizeUserName(next.name)))return toast('الاسم ده مستخدم بالفعل، اختار اسم مختلف.');try{const r=await fetch('/api/users/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(next)});const d=await r.json();if(!r.ok)return toast(d.message||'تعذر حفظ بيانات الحساب.');currentUser={...next,...(d.user||{})};const i=users.findIndex(u=>u.email===currentUser.email);if(i>=0)users[i]=currentUser;localStorage.setItem('nutritrack_current_user',JSON.stringify(currentUser));saveLocal();applyCurrentUser(currentUser);showPage('account');toast('تم حفظ بيانات الحساب ✓');}catch(err){toast('تعذر الاتصال بالسيرفر.');}});
+$('traineeProfileForm').addEventListener('submit',async e=>{e.preventDefault();if(!isTrainee())return;const t=myTrainee();if(!t)return;const nextName=$('accountTName').value.trim();if(!validUserName(nextName))return toast('الاسم يجب أن يكون من 3 إلى 11 حرفًا.');if(users.some(u=>u.email!==currentUser.email&&normalizeUserName(u.name)===normalizeUserName(nextName)))return toast('الاسم ده مستخدم بالفعل، اختار اسم مختلف.');Object.assign(t,{name:nextName,age:+$('accountTAge').value,phone:$('accountTPhone').value.trim(),weight:+$('accountTWeight').value,height:+$('accountTHeight').value,goal:$('accountTGoal').value,healthNotes:$('accountTHealth').value.trim()||'لا يوجد',medicalHistory:$('accountTHistory').value.trim(),bp:$('accountTBp').value.trim(),hr:+$('accountTHr').value||0,glucose:$('accountTGlucose').value.trim(),heartDisease:$('accountTHeart').value.trim(),cholesterol:$('accountTCholesterol').value.trim(),kidney:$('accountTKidney').value.trim(),liver:$('accountTLiver').value.trim(),thyroid:$('accountTThyroid').value.trim(),gastrointestinal:$('accountTGi').value.trim(),foodAllergy:$('accountTFoodAllergy').value.trim(),medications:$('accountTMedications').value.trim(),pastConditions:$('accountTPast').value.trim(),currentDiet:$('accountTDiet').value.trim(),mealsPerDay:+$('accountTMeals').value||0,forbiddenFoods:$('accountTForbidden').value.trim(),foodPreferences:$('accountTFoodPrefs').value.trim(),fitnessLevel:$('accountTFitness').value,fitnessNotes:$('accountTFitnessNotes').value.trim(),lastSeenAt:new Date().toISOString(),online:true});currentUser.name=t.name;const ui=users.find(u=>u.email===currentUser.email);if(ui)Object.assign(ui,currentUser);localStorage.setItem('nutritrack_current_user',JSON.stringify(currentUser));saveLocal();await syncTraineeToServer(t);renderAccount();renderTraineeHome();toast('تم حفظ بيانات حسابك ✓');});
+
+async function pingTraineeActivity(){
+ if(!isTrainee()||!currentUser?.email)return;
+ const t=myTrainee();const now=new Date().toISOString();
+ if(t){t.lastSeenAt=now;t.online=true;t.updatedAt=now;saveLocal();}
+ try{const r=await fetch('/api/activity/ping',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:currentUser.email})});if(r.ok){const d=await r.json();if(d.trainee&&myTrainee()){Object.assign(myTrainee(),d.trainee);saveLocal();}}}catch(e){}
+}
+function startTraineeActivity(){if(traineeActivityTimer)clearInterval(traineeActivityTimer);if(!isTrainee())return;pingTraineeActivity();traineeActivityTimer=setInterval(pingTraineeActivity,60000);}
+const I18N={
+  'الرئيسية':'Home','المتدربين':'Trainees','متابعة جديدة':'New Check-in','التقارير':'Reports','Health Check':'Health Check','About Us':'About Us','معلومات عنا':'About Us','تسجيل الخروج':'Logout','الحساب':'Account','ملفك الشخصي':'Your Profile','حساب المدرب':'Coach Account','حساب المتدرب':'Trainee Account','فتح الملف':'Open Profile','عرض الكل':'View All','معلومات حسابك':'Account Information','تابع مدربك':'Your Coach','آخر متابعة من مدربك':'Latest Plan','متابعتك':'Your Check-in','إرسال رسالة للمدرب':'Message Coach','إرسال للمدرب ✓':'Send to Coach ✓','إرسال المتابعة ✓':'Send Check-in ✓','حفظ بيانات الحساب ✓':'Save Account ✓','حفظ ملف المدرب ✓':'Save Coach Profile ✓','صباح الخير 👋':'Good Morning 👋','دي نظرة سريعة على حالة المتدربين النهارده.':'Here is a quick overview of your trainees today.','👥 المتدربين':'👥 Trainees','＋ متابعة جديدة':'＋ New Check-in','إجمالي المتدربين':'Total Trainees','متدرب تابع لك':'Trainees assigned to you','متابعات الأسبوع':'Weekly Check-ins','متابعة مسجلة':'Recorded check-ins','محتاج متابعة':'Needs Follow-up','طلبات جديدة':'New Requests','رسائل جديدة':'New Messages','من متدربيك':'From your trainees','⚠️ طلبات المتدربين':'⚠️ Trainee Requests','✉ رسائل المتدربين':'✉ Trainee Messages','آخر الرسائل':'Latest Messages','📈 أوزان متدربيك':'📈 Trainee Weights','آخر وزن مسجل':'Latest Recorded Weight','👨‍🏫 تابع مدربك':'👨‍🏫 Your Coach','مدربك':'Your Coach','📌 معلومات حسابك':'📌 Account Information','📋 آخر متابعة من مدربك':'📋 Latest Plan From Your Coach','أحدث خطة':'Latest Plan','الكل':'All','النشطين':'Active','نشط':'Active','متوقف':'Inactive','المنقطعين':'Disconnected','اسم المتدرب':'Trainee Name','ملف المتدرب':'Trainee Profile','＋ إضافة متابعة':'＋ Add Check-in','الوزن الحالي':'Current Weight','التغير':'Change','الطول':'Height','الحالة':'Status','🏥 الحالة الصحية':'🏥 Health Status','📋 معلومات الاتصال':'📋 Contact Information','الهاتف':'Phone','الهدف':'Goal','📞 اتصال بالمتدرب':'📞 Call Trainee','📋 نسخ الرقم':'📋 Copy Number','🩺 البيانات الصحية':'🩺 Health Data','للتسجيل والمتابعة':'For recording and follow-up','عمليات / أمراض سابقة وملاحظات صحية':'Previous Operations / Conditions & Health Notes','🍽️ البيانات الغذائية والرياضية':'🍽️ Nutrition & Fitness Data','النظام الغذائي الحالي':'Current Diet','عدد الوجبات':'Meals Per Day','الأطعمة الممنوعة':'Forbidden Foods','الأطعمة الممنوعة / غير المرغوبة':'Forbidden / Unwanted Foods','تفضيلات الطعام':'Food Preferences','الحالة الرياضية':'Fitness Level','ملاحظات رياضية':'Fitness Notes','مقارنة أسبوعية':'Weekly Comparison','فرق الوزن عن الأسبوع السابق':'Weight Change From Previous Week','فرق الوزن عن البداية':'Weight Change From Start','ملخص الالتزام':'Adherence Summary','حالة التقدم':'Progress Status','📅 سجل المتابعة':'📅 Check-in History','الأسبوع':'Week','التاريخ':'Date','التغذية':'Nutrition','التمرين':'Exercise','الالتزام':'Adherence','ملاحظات المتدرب':'Trainee Notes','ملاحظات المدرب':'Coach Notes','الأسبوع القادم':'Next Week','➕ متابعة أسبوعية جديدة':'➕ New Weekly Check-in','ترسلها لمتدربك فقط':'Sent to your trainee only','المتدرب *':'Trainee *','الأسبوع *':'Week *','هتاكل إيه؟':'What will you eat?','هتمنع إيه؟':'What will you avoid?','الرياضة / التمرين':'Sports / Exercise','تقييم الحالة الرياضية':'Fitness Assessment','نسبة الالتزام بالخطة %':'Plan Adherence %','ملاحظات إضافية':'Additional Notes','تعديلات الأسبوع القادم':'Next Week Adjustments','✉ رسائل المتدرب المختار':'✉ Selected Trainee Messages','📋 متابعتك':'📋 Your Check-in','آخر ما أرسله مدربك':'Latest Update From Your Coach','ملاحظتك تصل لمدربك فقط':'Your message reaches your coach only','ما الذي حدث معك؟':'What happened with you?','📊 التقارير والإحصائيات':'📊 Reports & Statistics','بيانات متدربيك فقط':'Only your trainees’ data','عدد المتدربين':'Number of Trainees','متوسط الوزن':'Average Weight','متدرب هذا الأسبوع':'Trainees This Week','متدرب هذا الشهر':'Trainees This Month','ملفات لم تُرَ بعد':'Unread Profiles','📈 أوزان المتدربين':'📈 Trainee Weights','👤 حسابي':'👤 My Account','العربية':'Arabic','English':'English','🌙 الوضع الداكن':'🌙 Dark Mode','☀️ الوضع الفاتح':'☀️ Light Mode','اسم المدرب':'Coach Name','السن':'Age','رقم التواصل':'Phone Number','اسم المدرب في القائمة':'Coach Name in List','الخبرة':'Experience','الشهادات':'Certificates','نبذة عنك':'About You','الاسم بالكامل':'Full Name','كلمة المرور':'Password','تأكيد كلمة المرور':'Confirm Password','إنشاء حساب':'Create Account','تسجيل الدخول':'Login','ادخل إلى حسابك وتابع تقدمك بسهولة.':'Log in to your account and track your progress easily.','إنشاء حساب جديد':'Create New Account','هل نسيت كلمة المرور؟':'Forgot your password?','املأ بياناتك أولًا، وبعدها هنحدد نوع الحساب.':'Fill in your details first, then we will determine the account type.','متابعة':'Continue','← العودة لتسجيل الدخول':'← Back to Login','تأكيد البريد الإلكتروني ✉️':'Verify Email ✉️','تم إرسال رسالة بها كود إلى إيميلك الشخصي. يرجى كتابة الكود المرسل إليك للمتابعة.':'A verification code has been sent to your email. Enter the code to continue.','رمز التأكيد':'Verification Code','تأكيد البريد الإلكتروني ✓':'Verify Email ✓','إعادة إرسال الكود':'Resend Code','← العودة':'← Back','كود الصلاحية 🔐':'Access Code 🔐','لو معاك كود الصلاحية، اكتبه لإظهار خيار إنشاء حساب':'If you have the access code, enter it to unlock the Coach account option','الكود السري':'Secret Code','تأكيد':'Confirm','إلغاء':'Cancel','لو اخترت إلغاء، سيتم إنشاء الحساب كـ':'If you cancel, the account will be created as a','فقط.':'only.','اختار نوع حسابك':'Choose Account Type','تم التحقق من كود الصلاحية. اختار النوع المناسب للحساب.':'The access code was verified. Choose the appropriate account type.','مدرب':'Coach','متدرب':'Trainee','بيانات المتدرب':'Trainee Details','اكتب بياناتك واختر المدرب الذي تريد المتابعة معه.':'Enter your details and choose the coach you want to work with.','الاسم بالكامل *':'Full Name *','رقم التواصل *':'Phone Number *','السن *':'Age *','الوزن الحالي (kg) *':'Current Weight (kg) *','الطول (cm)':'Height (cm)','الهدف *':'Goal *','خسارة الدهون':'Fat Loss','زيادة الوزن':'Weight Gain','الحفاظ على الوزن':'Weight Maintenance','تحسين التغذية':'Better Nutrition','أداء رياضي':'Athletic Performance','ملاحظات صحية مهمة':'Important Health Notes','اختر المدرب *':'Choose Coach *','إرسال البيانات للمدرب ✓':'Send Details to Coach ✓','← إلغاء':'← Cancel','ملف المدرب':'Coach Profile','البيانات هنا هي التي ستظهر للمتدربين الذين يختارونك.':'These details will be shown to trainees who choose you.','اسم المدرب *':'Coach Name *','السن *':'Age *','رقم التواصل *':'Phone Number *','اسم المدرب في القائمة *':'Coach Name in List *','حفظ بيانات الحساب ✓':'Save Account ✓','حفظ ملف المدرب ✓':'Save Coach Profile ✓','استعادة كلمة المرور':'Password Recovery','اكتب الإيميل المسجل وسنرسل لك رابطًا لتعيين كلمة مرور جديدة.':'Enter your registered email and we will send you a link to set a new password.','إرسال رابط إعادة التعيين':'Send Reset Link','التاريخ المرضي':'Medical History','ضغط الدم':'Blood Pressure','النبض':'Pulse','سكر الدم':'Blood Sugar','أمراض القلب':'Heart Disease','الكوليسترول':'Cholesterol','الكلى':'Kidneys','الكبد':'Liver','الغدة الدرقية':'Thyroid','الجهاز الهضمي':'Digestive System','الحساسية الغذائية':'Food Allergy','الأدوية الحالية':'Current Medications','ملاحظات صحية مهمة':'Important Health Notes','عمليات / أمراض سابقة':'Previous Operations / Conditions','النظام الغذائي الحالي':'Current Diet','عدد الوجبات':'Meals Per Day','ملاحظات رياضية':'Fitness Notes','ضعيفة':'Poor','متوسطة':'Average','جيدة':'Good','ممتازة':'Excellent','زر معلومات عنا':'About Us'};
+const REVERSE_I18N=Object.fromEntries(Object.entries(I18N).map(([a,e])=>[e,a]));
+const LANG_SNAPSHOT={};
+function trExact(text,lang){
+  const v=String(text||'').trim();
+  if(!v)return text;
+  if(lang==='en') return I18N[v]||v;
+  return REVERSE_I18N[v]||v;
+}
+function translateStatusText(text,lang){
+  let v=String(text||'');
+  if(lang==='en'){
+    v=v.replace(/^منقطع منذ\s+(\d+)\s+يوم$/,'Disconnected for $1 day(s)');
+    v=v.replace(/^منقطع منذ\s+(\d+)\s+أيام$/,'Disconnected for $1 day(s)');
+    v=v.replace(/^شغال$/,'Active');
+    v=v.replace(/^محتاج متابعة$/,'Needs Follow-up');
+    v=v.replace(/^جديد$/,'New');
+    v=v.replace(/^مستقر$/,'Stable');
+    v=v.replace(/^تقدم جيد$/,'Good Progress');
+    v=v.replace(/^يحتاج متابعة$/,'Needs Attention');
+    v=v.replace(/^يحتاج اهتمام$/,'Needs Urgent Attention');
+  }else{
+    v=v.replace(/^Disconnected for (\d+) day\(s\)$/,'منقطع منذ $1 يوم');
+    v=v.replace(/^Active$/,'شغال');
+    v=v.replace(/^Needs Follow-up$/,'محتاج متابعة');
+    v=v.replace(/^New$/,'جديد');
+    v=v.replace(/^Stable$/,'مستقر');
+    v=v.replace(/^Good Progress$/,'تقدم جيد');
+    v=v.replace(/^Needs Attention$/,'يحتاج متابعة');
+    v=v.replace(/^Needs Urgent Attention$/,'يحتاج اهتمام');
+  }
+  return v;
+}
+function applyLanguage(lang){
+  const en=lang==='en';
+  document.documentElement.lang=en?'en':'ar';
+  document.documentElement.dir=en?'ltr':'rtl';
+  document.body.dataset.lang=en?'en':'ar';
+  document.querySelectorAll('[data-ar][data-en]').forEach(el=>{el.textContent=en?el.dataset.en:el.dataset.ar;});
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];
+  while(walker.nextNode())nodes.push(walker.currentNode);
+  nodes.forEach(node=>{
+    const parent=node.parentElement;
+    if(!parent||['SCRIPT','STYLE','OPTION'].includes(parent.tagName))return;
+    const raw=node.nodeValue;
+    const trimmed=raw.trim();
+    if(!trimmed)return;
+    const translated=translateStatusText(trExact(trimmed,lang),lang);
+    if(translated!==trimmed){node.nodeValue=raw.replace(trimmed,translated);}
+  });
+  const attrs=['placeholder','title','aria-label'];
+  document.querySelectorAll('input,textarea,select,button,a,[title],[aria-label]').forEach(el=>{
+    attrs.forEach(a=>{if(el.hasAttribute(a)){const val=el.getAttribute(a);const nv=trExact(val,lang);if(nv!==val)el.setAttribute(a,nv);}});
+  });
+  document.querySelectorAll('option').forEach(o=>{const val=o.textContent.trim();const nv=trExact(val,lang);if(nv!==val)o.textContent=nv;});
+  const title=$('pageTitle');
+  const sub=$('pageSubtitle');
+  if(title)title.textContent=trExact(title.textContent.trim(),lang);
+  if(sub)sub.textContent=trExact(sub.textContent.trim(),lang);
+  if($('themeButton'))$('themeButton').textContent=en?'☀️ Light Mode':'🌙 الوضع الداكن';
+  const sideAccount=$('sideAccountText');
+  if(sideAccount&&currentUser){
+    sideAccount.innerHTML=en?`<b style="color:white">${currentUser.name||'Account'}</b><br>${currentUser.role==='coach'?'Coach Account':'Trainee Account'}<br><small>${currentUser.email||''}</small>`:`<b style="color:white">${currentUser.name||'الحساب'}</b><br>${currentUser.role==='coach'?'حساب المدرب':'حساب المتدرب'}<br><small>${currentUser.email||''}</small>`;
+  }
+  const aboutBtn=document.querySelector('.nav button[data-page="about"] span'); if(aboutBtn)aboutBtn.textContent=en?'About Us':'معلومات عنا';
+  const sel=$('languageSelect'); if(sel)sel.value=lang;
+  localStorage.setItem('nutritrack_language',lang);
+}
+
+function setTheme(mode){document.body.classList.toggle('dark',mode==='dark');localStorage.setItem('nutritrack_theme',mode);const en=localStorage.getItem('nutritrack_language')==='en';$('themeButton').textContent=mode==='dark'?(en?'☀️ Light Mode':'☀️ الوضع الفاتح'):(en?'🌙 Dark Mode':'🌙 الوضع الداكن');}
+function toggleTheme(){setTheme(document.body.classList.contains('dark')?'light':'dark');}
+document.querySelectorAll('.nav button[data-page]').forEach(btn=>btn.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showPage(btn.dataset.page);}));
+setTheme(localStorage.getItem('nutritrack_theme')||'light');
+$('languageSelect')?.addEventListener('change',e=>applyLanguage(e.target.value));
+applyLanguage(localStorage.getItem('nutritrack_language')||'ar');
+
+if(currentUser){document.body.classList.add('authed');$('authShell').style.display='none';setTimeout(async()=>{await refreshFromServer();applyCurrentUser(currentUser);},0);}else{document.body.classList.remove('authed');}
+</script>
+</body>
+</html>

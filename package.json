@@ -1,0 +1,7 @@
+{
+  "name": "nutritrack-v4",
+  "version": "4.0.0",
+  "private": true,
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"dotenv": "^17.4.2", "nodemailer": "^7.0.6"}
+}

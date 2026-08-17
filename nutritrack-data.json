@@ -1,0 +1,10 @@
+{
+  "users": [],
+  "trainees": [],
+  "checkins": [],
+  "coachPlans": [],
+  "coachMessages": [],
+  "migrations": {
+    "initialCaptainCleanupV1": true
+  }
+}
